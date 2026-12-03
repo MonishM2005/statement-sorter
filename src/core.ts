@@ -5,7 +5,9 @@ export interface Transaction { date: string; description: string; amount: number
 export interface Summary {
   month: string;
   transactions: Transaction[];
-  categoryTotals: { category: string; count: number; amount: number }[];
+  categoryTotals: { category: string; count: number; debits: number; credits: number; amount: number }[];
+  totalDebits: number;
+  totalCredits: number;
   total: number;
   uncategorized: Transaction[];
   duplicateGroups: Transaction[][];
@@ -72,16 +74,19 @@ export function categorize(rows: Omit<Transaction, 'category'>[], rules: Rule[])
 
 export function summarize(transactions: Transaction[], month: string): Summary {
   const selected = transactions.filter((item) => item.date.startsWith(month + '-'));
-  const totals = new Map<string, { count: number; cents: number }>();
+  const totals = new Map<string, { count: number; debitCents: number; creditCents: number; netCents: number }>();
   for (const item of selected) {
     const name = item.category ?? 'Uncategorized';
-    const current = totals.get(name) ?? { count: 0, cents: 0 };
+    const current = totals.get(name) ?? { count: 0, debitCents: 0, creditCents: 0, netCents: 0 };
+    const cents = Math.round(item.amount * 100);
     current.count += 1;
-    current.cents += Math.round(item.amount * 100);
+    current.netCents += cents;
+    if (cents < 0) current.debitCents -= cents;
+    else current.creditCents += cents;
     totals.set(name, current);
   }
   const categoryTotals = [...totals].map(([category, value]) => ({
-    category, count: value.count, amount: value.cents / 100,
+    category, count: value.count, debits: value.debitCents / 100, credits: value.creditCents / 100, amount: value.netCents / 100,
   })).sort((a, b) => a.category.localeCompare(b.category));
   const groups = new Map<string, Transaction[]>();
   for (const item of selected) {
@@ -90,6 +95,8 @@ export function summarize(transactions: Transaction[], month: string): Summary {
   }
   return {
     month, transactions: selected, categoryTotals,
+    totalDebits: selected.reduce((sum, item) => sum + Math.max(0, -Math.round(item.amount * 100)), 0) / 100,
+    totalCredits: selected.reduce((sum, item) => sum + Math.max(0, Math.round(item.amount * 100)), 0) / 100,
     total: selected.reduce((sum, item) => sum + Math.round(item.amount * 100), 0) / 100,
     uncategorized: selected.filter((item) => item.category === null),
     duplicateGroups: [...groups.values()].filter((group) => group.length > 1),
@@ -111,9 +118,9 @@ export function renderMarkdown(summary: Summary): string {
     'Transactions: **' + summary.transactions.length + '**', '',
     '> Categories are user-defined labels, not tax classifications or tax advice.', '',
     '## Totals by category', '',
-    '| Category | Count | Signed total (INR) |', '| --- | ---: | ---: |',
-    ...summary.categoryTotals.map((item) => '| ' + markdownCell(item.category) + ' | ' + item.count + ' | ' + formatMoney(item.amount) + ' |'),
-    '| **All categories** | **' + summary.transactions.length + '** | **' + formatMoney(summary.total) + '** |', '',
+    '| Category | Count | Debits (INR) | Credits (INR) | Net (INR) |', '| --- | ---: | ---: | ---: | ---: |',
+    ...summary.categoryTotals.map((item) => '| ' + markdownCell(item.category) + ' | ' + item.count + ' | ' + formatMoney(item.debits) + ' | ' + formatMoney(item.credits) + ' | ' + formatMoney(item.amount) + ' |'),
+    '| **All categories** | **' + summary.transactions.length + '** | **' + formatMoney(summary.totalDebits) + '** | **' + formatMoney(summary.totalCredits) + '** | **' + formatMoney(summary.total) + '** |', '',
     '## Transaction ledger', '',
     '| Date | Description | Category | Signed amount (INR) |', '| --- | --- | --- | ---: |',
     ...summary.transactions.map((item) => '| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + markdownCell(item.category ?? 'Uncategorized') + ' | ' + formatMoney(item.amount) + ' |'), '',

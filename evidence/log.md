@@ -18,3 +18,10 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Local verification: 13 tests, ESLint, TypeScript typecheck/build, synthetic sample report, package pack, and isolated package install/run passed.
 - npm 11 still prints an esbuild install-script approval notice; no persistent allowScripts approval was added.
 - Model: GPT-6 (Codex, system-reported). Reasoning effort was not exposed in task context.
+
+## 2026-12-03 — Expense cash-flow summary
+- Follow-up product decision for the tax/expense focus: show debits, credits/refunds, and net amounts per category.
+- Added debit and credit accumulators at integer-cent precision while preserving existing signed net totals.
+- Added tests for a refund assigned to the same expense category, total debits/credits/net, and empty-month reports.
+- Local tests, lint, typecheck, build, sample CLI, and zero-vulnerability audit passed.
+- Model: GPT-6 (Codex, system-reported); reasoning effort was not exposed.

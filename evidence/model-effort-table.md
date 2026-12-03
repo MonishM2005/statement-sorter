@@ -8,5 +8,7 @@ Record only settings actually visible in Codex and preserve exact lifecycle name
 
 | 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Focused the report on auditable expense review; effort setting remained unavailable | Added categorized transaction ledger and explicit tax boundary after participant identified tax/expense summaries as the target |
 
+| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Made refunds and outgoing expenses visible as separate figures without hiding net cash movement | Added per-category debit, credit, and net totals; mixed-sign and zero-month tests pass |
+
 ## Workshop stage names
 Add the exact eight names and model guidance from the workshop here. Do not guess.

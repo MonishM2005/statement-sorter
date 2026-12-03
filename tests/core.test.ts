@@ -42,11 +42,15 @@ describe('statement sorter', () => {
       '2026-11-01,SWIGGY,-10',
       '2026-11-01,swiggy,-10',
       '2026-11-02,,-3',
+      '2026-11-03,SWIGGY REFUND,5',
       '2026-12-01,SALARY,100',
     ].join('\n')), [{ keyword: 'SWIGGY', category: 'Food' }]);
     const summary = summarize(rows, '2026-11');
-    expect(summary.total).toBe(-23);
-    expect(summary.transactions).toHaveLength(3);
+    expect(summary.total).toBe(-18);
+    expect(summary.totalDebits).toBe(23);
+    expect(summary.totalCredits).toBe(5);
+    expect(summary.categoryTotals.find((item) => item.category === 'Food')).toMatchObject({ count: 3, debits: 20, credits: 5, amount: -15 });
+    expect(summary.transactions).toHaveLength(4);
     expect(summary.duplicateGroups[0]).toHaveLength(2);
     expect(summary.uncategorized).toHaveLength(1);
   });
@@ -56,6 +60,8 @@ describe('statement sorter', () => {
     const report = renderMarkdown(summarize(rows, '2026-11'));
     expect(report).toContain('Cafe \\| North');
     expect(report).toContain('not tax classifications or tax advice');
+    expect(report).toContain('| Meals | 2 | 4.00 | 0.00 | -4.00 |');
+    expect(report).toContain('| **All categories** | **3** | **7.00** | **0.00** | **-7.00** |');
     expect(report).toContain('| 2026-11-01 | Cafe \\| North | Meals | -2.00 |');
     expect(report).toContain('| 2026-11-02 | (missing description) | Uncategorized | -3.00 |');
     expect(report).toContain('(missing description)');
@@ -65,6 +71,6 @@ describe('statement sorter', () => {
   it('renders a valid empty-month report', () => {
     const report = renderMarkdown(summarize([], '2026-11'));
     expect(report).toContain('Transactions: **0**');
-    expect(report).toContain('| **All categories** | **0** | **0.00** |');
+    expect(report).toContain('| **All categories** | **0** | **0.00** | **0.00** | **0.00** |');
   });
 });

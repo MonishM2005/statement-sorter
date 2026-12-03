@@ -68,3 +68,10 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Improved candidate grouping for statements that append changing payment references: merchant rules can now set an optional, specific `recurringKey`. The broad category is never used as a grouping key.
 - Added tests for alias parsing, changing reference IDs, report labeling, and invalid aliases; the synthetic sample now demonstrates three distinct reference suffixes.
 - Verification: 17 tests, lint, typecheck, build, synthetic reports, and npm audit (0 vulnerabilities) passed locally. The v1.2.0 main and release workflows passed, and the public asset was downloaded and smoke-tested on Windows.
+
+
+## 2026-12-03 -- Generic bank CSV import support
+- Broadened input from one normalized header set to common date/description aliases and signed amount or separate withdrawal/deposit fields; supports ISO and day-first date formats. Balance and reference columns remain extra data and are ignored.
+- Replaced the synthetic demo with a bank-style export that also exercises recurring alias grouping.
+- Added regression coverage for split columns, date normalization, ambiguous modes, missing amounts, and duplicate recognized headers.
+- Final clean-install verification: 19 tests, lint, typecheck, build, bank-style sample CLI, and npm audit (0 vulnerabilities) passed. The v1.3.0 tarball installed in a clean Windows temp directory and produced the expected recurring candidate.

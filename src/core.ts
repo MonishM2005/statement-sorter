@@ -15,6 +15,63 @@ export interface Summary {
   recurringCandidates: RecurringCandidate[];
 }
 
+const DATE_HEADERS = ['transaction date', 'txn date', 'tran date', 'posting date', 'date', 'value date', 'value dt'];
+const DESCRIPTION_HEADERS = ['description', 'narration', 'narration particulars', 'particulars', 'transaction details', 'details', 'remarks'];
+const AMOUNT_HEADERS = ['transaction amount', 'txn amount', 'amount'];
+const DEBIT_HEADERS = ['debit amount', 'debit amt', 'withdrawal amount', 'withdrawal amt', 'dr amount', 'dr amt', 'debit', 'withdrawal', 'dr'];
+const CREDIT_HEADERS = ['credit amount', 'credit amt', 'deposit amount', 'deposit amt', 'cr amount', 'cr amt', 'credit', 'deposit', 'cr'];
+const AMOUNT_PATTERN = /^(?:[+-]?\d+(?:\.\d{1,2})?|[+-]?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|[+-]?\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?)$/;
+
+function normalizeHeader(header: string): string {
+  return header.trim().toLocaleLowerCase('en').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+}
+
+function findHeader(headers: string[], aliases: string[]): number {
+  for (const alias of aliases) {
+    const index = headers.indexOf(alias);
+    if (index >= 0) return index;
+  }
+  return -1;
+}
+
+function parseDate(value: string, rowNumber: number): string {
+  let match: RegExpExecArray | null;
+  let year: number;
+  let month: number;
+  let day: number;
+  if ((match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value))) {
+    year = Number(match[1]); month = Number(match[2]); day = Number(match[3]);
+  } else if ((match = /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/.exec(value))) {
+    day = Number(match[1]); month = Number(match[2]); year = Number(match[3]);
+  } else if ((match = /^(\d{1,2})[ -]([A-Za-z]{3})[ -](\d{4})$/.exec(value))) {
+    day = Number(match[1]);
+    month = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'].indexOf((match[2] ?? '').toLowerCase()) + 1;
+    year = Number(match[3]);
+  } else {
+    throw new Error('Row ' + rowNumber + ': date must be YYYY-MM-DD, DD/MM/YYYY, DD-MM-YYYY, or DD-MMM-YYYY.');
+  }
+  const date = new Date(0);
+  date.setUTCHours(0, 0, 0, 0);
+  date.setUTCFullYear(year, month - 1, day);
+  if (month < 1 || month > 12 || date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) {
+    throw new Error('Row ' + rowNumber + ': date must be a real supported calendar date.');
+  }
+  return [String(year).padStart(4, '0'), String(month).padStart(2, '0'), String(day).padStart(2, '0')].join('-');
+}
+
+function parseMoney(text: string, rowNumber: number, field: string): bigint {
+  if (!AMOUNT_PATTERN.test(text)) throw new Error('Row ' + rowNumber + ': ' + field + ' must be numeric, optionally grouped, with at most two decimal places.');
+  const normalized = text.replaceAll(',', '');
+  const negative = normalized.startsWith('-');
+  const unsigned = normalized.replace(/^[+-]/, '');
+  const [rawWhole = '0', fraction = ''] = unsigned.split('.');
+  const whole = rawWhole.replace(/^0+(?=\d)/, '');
+  if (whole.length > 14) throw new Error('Row ' + rowNumber + ': amount is outside the supported range.');
+  const absoluteCents = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0') || '0');
+  if (absoluteCents > BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('Row ' + rowNumber + ': amount is outside the supported range.');
+  return negative ? -absoluteCents : absoluteCents;
+}
+
 export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
   let rows: string[][];
   try {
@@ -23,33 +80,49 @@ export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
     throw new Error('Invalid CSV: ' + (error instanceof Error ? error.message : String(error)), { cause: error });
   }
   if (rows.length === 0) throw new Error('CSV is empty; expected a header row.');
-  const headers = (rows[0] ?? []).map((header) => header.trim().toLowerCase());
-  const requiredHeaders = ['date', 'description', 'amount'];
-  const duplicate = requiredHeaders.find((name) => headers.filter((header) => header === name).length > 1);
-  if (duplicate) throw new Error('CSV must not contain duplicate ' + duplicate + ' headers.');
-  const indexes = requiredHeaders.map((name) => headers.indexOf(name));
-  if (indexes.some((index) => index < 0)) throw new Error('CSV must include date, description, and amount headers.');
+  const headers = (rows[0] ?? []).map(normalizeHeader);
+  const groups = [
+    { name: 'date', aliases: DATE_HEADERS },
+    { name: 'description', aliases: DESCRIPTION_HEADERS },
+    { name: 'amount', aliases: AMOUNT_HEADERS },
+    { name: 'debit', aliases: DEBIT_HEADERS },
+    { name: 'credit', aliases: CREDIT_HEADERS },
+  ];
+  for (const group of groups) {
+    const duplicate = group.aliases.find((alias) => headers.filter((header) => header === alias).length > 1);
+    if (duplicate) throw new Error('CSV must not contain duplicate ' + group.name + ' headers.');
+  }
+  for (const [name, aliases] of [['signed amount', AMOUNT_HEADERS], ['debit', DEBIT_HEADERS], ['credit', CREDIT_HEADERS]] as const) {
+    if (aliases.filter((alias) => headers.includes(alias)).length > 1) {
+      throw new Error('CSV contains multiple recognized ' + name + ' columns.');
+    }
+  }
+  const dateIndex = findHeader(headers, DATE_HEADERS);
+  const descriptionIndex = findHeader(headers, DESCRIPTION_HEADERS);
+  const amountIndex = findHeader(headers, AMOUNT_HEADERS);
+  const debitIndex = findHeader(headers, DEBIT_HEADERS);
+  const creditIndex = findHeader(headers, CREDIT_HEADERS);
+  if (dateIndex < 0 || descriptionIndex < 0) throw new Error('CSV must include a recognized date and description header, plus an amount or debit/credit columns.');
+  if (amountIndex >= 0 && (debitIndex >= 0 || creditIndex >= 0)) throw new Error('CSV must use either a signed amount column or debit/credit columns, not both.');
+  if (amountIndex < 0 && (debitIndex < 0 || creditIndex < 0)) throw new Error('CSV must include a recognized date and description header, plus an amount or debit/credit columns.');
+
   return rows.slice(1).map((row, i) => {
-    const date = (row[indexes[0] as number] ?? '').trim();
-    const description = (row[indexes[1] as number] ?? '').trim();
-    const text = (row[indexes[2] as number] ?? '').trim();
-    const parsedDate = new Date(date + 'T00:00:00Z');
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.valueOf()) || parsedDate.toISOString().slice(0, 10) !== date) {
-      throw new Error('Row ' + (i + 2) + ': date must be a real YYYY-MM-DD date.');
+    const rowNumber = i + 2;
+    const date = parseDate((row[dateIndex] ?? '').trim(), rowNumber);
+    const description = (row[descriptionIndex] ?? '').trim();
+    let amountCents: bigint;
+    if (amountIndex >= 0) {
+      amountCents = parseMoney((row[amountIndex] ?? '').trim(), rowNumber, 'amount');
+    } else {
+      const debitText = (row[debitIndex] ?? '').trim();
+      const creditText = (row[creditIndex] ?? '').trim();
+      if (!debitText && !creditText) throw new Error('Row ' + rowNumber + ': debit or credit amount must be present.');
+      const debit = debitText ? parseMoney(debitText, rowNumber, 'debit amount') : 0n;
+      const credit = creditText ? parseMoney(creditText, rowNumber, 'credit amount') : 0n;
+      if (debit < 0n || credit < 0n) throw new Error('Row ' + rowNumber + ': split debit and credit amounts must be non-negative.');
+      if (debit > 0n && credit > 0n) throw new Error('Row ' + rowNumber + ': cannot contain both non-zero debit and credit amounts.');
+      amountCents = debit > 0n ? -debit : credit;
     }
-    const amountPattern = /^(?:[+-]?\d+(?:\.\d{1,2})?|[+-]?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|[+-]?\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?)$/;
-    if (!amountPattern.test(text)) throw new Error('Row ' + (i + 2) + ': amount must be numeric, optionally grouped, with at most two decimal places.');
-    const normalizedAmount = text.replaceAll(',', '');
-    const negative = normalizedAmount.startsWith('-');
-    const unsignedAmount = normalizedAmount.replace(/^[+-]/, '');
-    const [rawWhole = '0', fraction = ''] = unsignedAmount.split('.');
-    const whole = rawWhole.replace(/^0+(?=\d)/, '');
-    if (whole.length > 14) throw new Error('Row ' + (i + 2) + ': amount is outside the supported range.');
-    const absoluteCents = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0') || '0');
-    if (absoluteCents > BigInt(Number.MAX_SAFE_INTEGER)) {
-      throw new Error('Row ' + (i + 2) + ': amount is outside the supported range.');
-    }
-    const amountCents = negative ? -absoluteCents : absoluteCents;
     return { date, description, amountCents };
   });
 }

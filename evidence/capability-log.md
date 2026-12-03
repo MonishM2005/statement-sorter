@@ -94,3 +94,21 @@ Reduce false negatives when a recurring transaction's bank description contains 
 ### Model and effort
 
 Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.
+
+
+## 2026-12-03 -- Generic bank CSV header mapping
+
+### Prompt summary
+
+Make statement import useful with common generic bank CSV headers and separate debit/credit columns, without claiming compatibility with specific banks absent sanitized examples.
+
+### Codex capabilities and outcome
+
+- Refactored CSV header selection, strict date normalization, and money parsing. Signed amount mode remains supported; split debit/credit mode turns withdrawals negative and deposits positive.
+- Added tests for generic date/narration/withdrawal/deposit headers, DD/MM, DD-MM, DD-MMM dates, ambiguous amount modes, and missing amounts.
+- Changed the synthetic demo to exercise these bank-export patterns and the recurring alias feature.
+- Clean-install verification passed: 19 tests, lint, typecheck, build, sample CLI, and npm audit (0 vulnerabilities). The v1.3.0 tarball installed in a clean Windows temp directory and produced the expected recurrence report; hosted release is pending.
+
+### Model and effort
+
+Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.

@@ -23,8 +23,8 @@ flowchart LR
 
 ## Data and privacy decisions
 
-- Accept one normalized CSV shape: `date,description,amount`. Unknown extra columns are ignored; required columns must exist exactly once.
-- Require ISO dates and signed INR amounts with no more than two decimal places. Negative values are debits; positive values are credits.
+- Accept common generic date and description/narration aliases with either a signed amount column or separate debit/credit columns. Unknown extra columns such as balance and reference IDs are ignored. Duplicate occurrences of the same recognized header are rejected; if signed and split amount modes coexist, reject the ambiguity.
+- Normalize ISO or day-first DD/MM/YYYY, DD-MM-YYYY, and DD-MMM-YYYY dates to ISO; accept INR amounts with no more than two decimal places. Negative values are debits; positive values are credits.
 - Aggregate using exact integer paise (`bigint`), avoiding floating-point rounding. For a selected month, inspect only earlier and same-month debits for a conservative recurring-pattern candidate. Show debits as positive outflow totals, credits as positive inflow totals, and net as signed movement.
 - Flag exact duplicate groups but retain every transaction; do not silently delete records.
 - Keep statements and generated reports on the user’s machine. Git contains synthetic examples only.
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Acceptance criteria
 
-- Malformed dates, amounts, missing required headers, and repeated required headers fail with clear errors.
+- Malformed dates/amounts, missing required headers, duplicate recognized headers, and ambiguous amount modes fail with clear errors.
 - Quoted CSV commas and blank descriptions are handled without losing records.
 - Monthly reports include category debits, credits, net totals, every transaction, uncategorized rows, duplicate groups, and recurring-pattern candidates when three matching monthly debits are available.
 - Tests cover signed amounts, refunds, empty months, CSV edge cases, categorization, and Markdown escaping.

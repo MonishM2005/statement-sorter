@@ -6,7 +6,7 @@ The participant selected tax/expense summaries, monthly review improvements, and
 
 ## Inputs
 
-CSV with date, description, and amount columns; ordered JSON keyword/category rules with an optional recurrence alias; optional month, rules path, and output path.
+CSV with recognized date and description/narration headers plus a signed amount or debit/credit columns; dates may be ISO or supported day-first formats; ordered JSON keyword/category rules with an optional recurrence alias; optional month, rules path, and output path.
 
 ## Outputs
 
@@ -19,7 +19,7 @@ Processing runs locally. The public repository and CI use synthetic statement da
 ## Recurring pattern review
 
 - Use only negative amounts, and only statement rows dated on or before the selected report month.
-- Require three monthly charges with the same trimmed, whitespace-collapsed, case-insensitive description, 25-to-35-day gaps, and amounts within 10% of the median.
+- Require three monthly charges with the same normalized description or explicit rule-level recurringKey, 25-to-35-day gaps, and amounts within 10% of the median.
 - Treat the result as a manual-review signal, not proof of a subscription or tax treatment. A single-month statement has insufficient history.
 
 ## Edge cases
@@ -27,7 +27,7 @@ Processing runs locally. The public repository and CI use synthetic statement da
 - Duplicate key: normalized date + trimmed case-insensitive description + amount. List every row in a duplicate group; drop nothing.
 - Keep negative debits and positive credits signed; show debit outflows, credit inflows, and net separately.
 - Keep blank descriptions and show them as uncategorized.
-- Support quoted CSV commas; reject malformed dates, nonnumeric amounts, missing required headers, and duplicate required headers clearly.
+- Support quoted CSV commas and common generic bank header aliases; reject malformed dates, nonnumeric amounts, ambiguous signed/split amount columns, missing required headers, and duplicate recognized headers clearly.
 - An explicitly selected empty month produces a zero-total report.
 
 ## Current project stage outputs

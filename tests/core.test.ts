@@ -10,11 +10,33 @@ describe('statement sorter', () => {
   });
 
   it('rejects missing headers, invalid dates, and invalid amounts', () => {
-    expect(() => parseStatement('date,amount\n2026-11-01,-1')).toThrow('include date, description, and amount');
+    expect(() => parseStatement('date,amount\n2026-11-01,-1')).toThrow('recognized date and description header');
     expect(() => parseStatement('date,description,amount,amount\n2026-11-01,SHOP,-1,-2')).toThrow('duplicate amount headers');
-    expect(() => parseStatement('date,description,amount\n2026-02-30,SHOP,-1')).toThrow('real YYYY-MM-DD');
+    expect(() => parseStatement('Transaction Date,Transaction Date,Narration,Amount\n01/11/2026,01/11/2026,SHOP,-1')).toThrow('duplicate date headers');
+    expect(() => parseStatement('date,description,amount\n2026-02-30,SHOP,-1')).toThrow('real supported calendar date');
     expect(() => parseStatement('date,description,amount\n2026-11-01,SHOP,1.234')).toThrow('at most two');
     expect(() => parseStatement('date,description,amount\n2026-11-01,SHOP,' + '9'.repeat(400))).toThrow('supported range');
+  });
+
+  it('parses common bank headers, DD/MM dates, and separate debit/credit columns', () => {
+    expect(parseStatement([
+      'Transaction Date,Narration,Withdrawal Amt. (INR),Deposit Amt. (INR),Balance (INR)',
+      '01/11/2026,UPI/FOOD/REF-100,425.50,,12000.00',
+      '02-11-2026,MONTHLY SALARY,,65000.00,77000.00',
+      '15-Nov-2026,STREAMING/AUTOPAY/REF-200,649.00,0.00,76351.00',
+    ].join('\n'))).toEqual([
+      { date: '2026-11-01', description: 'UPI/FOOD/REF-100', amountCents: -42550n },
+      { date: '2026-11-02', description: 'MONTHLY SALARY', amountCents: 6500000n },
+      { date: '2026-11-15', description: 'STREAMING/AUTOPAY/REF-200', amountCents: -64900n },
+    ]);
+  });
+
+  it('rejects ambiguous or incomplete bank amount columns', () => {
+    expect(() => parseStatement('Transaction Date,Narration,Amount,Transaction Amount\n01/11/2026,SHOP,5,5')).toThrow('multiple recognized signed amount columns');
+    expect(() => parseStatement('Transaction Date,Narration,Debit,Withdrawal,Deposit,Credit\n01/11/2026,SHOP,5,, ,')).toThrow('multiple recognized debit columns');
+    expect(() => parseStatement('Transaction Date,Narration,Amount,Withdrawal Amt. (INR),Deposit Amt. (INR)\n01/11/2026,SHOP,5,5,')).toThrow('either a signed amount column or debit/credit columns');
+    expect(() => parseStatement('Transaction Date,Narration,Withdrawal Amt. (INR),Deposit Amt. (INR)\n01/11/2026,SHOP,5,5')).toThrow('both non-zero debit and credit');
+    expect(() => parseStatement('Transaction Date,Narration,Withdrawal Amt. (INR),Deposit Amt. (INR)\n01/11/2026,SHOP,,')).toThrow('debit or credit amount must be present');
   });
 
   it('parses BOM-prefixed rules JSON and rejects malformed JSON', () => {

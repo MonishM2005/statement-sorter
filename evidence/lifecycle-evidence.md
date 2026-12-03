@@ -8,10 +8,10 @@ The participant supplied the contest endpoints (Understand through Automate) and
 | 2026-12-03 | Plan | Define inputs, outputs, privacy boundaries, edge cases, and month plan. | evidence/spec.md; evidence/contest-plan.md | Defined for the current CLI scope |
 | 2026-12-03 | Design | Document architecture, data flow, module boundaries, privacy, and acceptance criteria. | evidence/design.md | Done; bank-specific mapping remains an open question |
 | 2026-12-03 | Build | Implement CSV/rules parsing, categorization, duplicate detection, monthly debit/credit/net summaries, recurring-debit candidates with user-defined aliases, generic bank header mapping, and CLI options. | src/; rules.json; data/sample-statement.csv | Current CLI scope built; user-defined categories do not determine tax treatment |
-| 2026-12-03 | Test | Exercise parser, rules, refunds, summaries, duplicates, recurring candidates, CLI arguments, and error cases. | tests/; evidence/log.md; clean install | 16 tests pass on Node 26/npm 11 after recurring-candidate coverage |
+| 2026-12-03 | Test | Exercise parser, generic bank headers, split withdrawals/deposits, dates, rules, refunds, summaries, duplicates, recurring candidates, CLI arguments, and error cases. | tests/; evidence/log.md; clean install | 19 tests pass on Node 26/npm 11; clean install, lint, typecheck, build, package smoke test, and audit passed |
 | 2026-12-03 | Review | Run lint/typecheck/audit, inspect generated output, and review privacy. | evidence/security-audit.md; synthetic report | 0 audit vulnerabilities; lint/typecheck passed; synthetic report reviewed |
 | 2026-12-03 | Document | Explain Windows setup, privacy, rules, usage, and decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
-| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Main checks and release workflows passed for v1.1.0; v1.3.0 import-mapping feature is built and locally verified; hosted workflow/release pending |
+| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Main checks and release workflows passed for v1.3.0; public package asset published |
 
 ## Mapping rule
 

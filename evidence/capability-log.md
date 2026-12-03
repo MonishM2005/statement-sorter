@@ -65,6 +65,7 @@ Add a useful, explainable monthly review signal for likely recurring expense cha
 ### Codex capabilities and outcome
 
 - Inspected the existing parser, report generation, rules, tests, and sample workflow before changing the design.
+- Researched Indian recurring-payment context and documented source limitations in evidence/problem-research.md; kept the participant's personal experience unclaimed.
 - Implemented a conservative historical pattern detector and report section; added positive and negative regression coverage and a synthetic three-month example.
 - Updated the spec, design heuristic, Windows README, lifecycle evidence, model log, and contributor instructions.
 - Local clean-install gate: 16 tests, lint, typecheck, build, sample CLI, and npm audit (0 vulnerabilities) passed.

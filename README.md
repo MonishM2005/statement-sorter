@@ -4,6 +4,10 @@ Sorting bank and UPI statements into categories every month is tedious and error
 
 The repository uses synthetic transactions only. The tool runs locally and does not upload statement data.
 
+## Problem and scope
+
+This project explores a month-end review problem: repeated charges can be hard to notice among one-off transactions. The signal is a local, retrospective candidate for manual review, not a subscription detector with certainty, mandate manager, or tax tool. The research and its limitations are documented in [evidence/problem-research.md](evidence/problem-research.md).
+
 ## Quick start on Windows
 
 Install Node.js 22.12+, 24, or 26+, then open a new PowerShell window:

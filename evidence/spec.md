@@ -2,7 +2,7 @@
 
 ## Confirmed problem focus
 
-The participant selected tax/expense summaries as the problem area, then chose monthly review improvements with recurring expense/subscription flags as the next feature. Exact bank-specific export headers and sanitized real-world examples remain unavailable; use synthetic examples and keep adaptation open.
+The participant selected tax/expense summaries, monthly review improvements, and recurring expense/subscription flags. The participant authorized public research or agent-selected problem framing rather than supplying a personal annoyance. The team frames the need as a hypothesis: month-end statement readers may benefit from a local signal that surfaces repeated charges for manual review. Supporting sources and limitations are in evidence/problem-research.md. Direct participant usability feedback and sanitized bank-specific examples remain pending.
 
 ## Inputs
 

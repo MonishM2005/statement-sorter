@@ -2,10 +2,18 @@
   "name": "statement-sorter",
   "version": "1.0.0",
   "private": true,
-  "files": ["dist", "rules.json", "README.md"],
-  "bin": { "statement-sorter": "dist/cli.js" },
+  "files": [
+    "dist",
+    "rules.json",
+    "README.md"
+  ],
+  "bin": {
+    "statement-sorter": "dist/cli.js"
+  },
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
   "scripts": {
     "start": "tsx src/cli.ts",
     "build": "tsc -p tsconfig.build.json",
@@ -13,7 +21,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": { "csv-parse": "^5.6.0" },
+  "dependencies": {
+    "csv-parse": "^7.0.3"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.10.0",
@@ -22,6 +32,7 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "typescript-eslint": "^8.18.0",
-    "vitest": "^2.1.8"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

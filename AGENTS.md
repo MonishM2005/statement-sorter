@@ -4,7 +4,7 @@
 A local CLI that categorizes bank and UPI statement CSVs, flags duplicates and uncategorized rows, and creates monthly Markdown reports.
 
 ## Stack and commands
-- Node.js 22+, TypeScript, Vitest, ESLint
+- Node.js 22.12+, 24, or 26+, TypeScript, Vitest, ESLint
 - Clean install: npm ci
 - Update dependencies: npm install
 - Test: npm test

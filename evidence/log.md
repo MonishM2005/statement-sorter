@@ -10,3 +10,11 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Result: npm ci completed from package-lock.json; 13 tests passed; ESLint passed; TypeScript typecheck passed; GitHub Actions run passed and uploaded the synthetic report artifact; CLI help and synthetic sample run passed. Sample report includes category totals, uncategorized rows, and a true duplicate group.
 - Fixes from verification: Preserved CSV parser causes; rejected unsafe money totals; corrected Markdown escaping after a test exposed a newline bug; made duplicate sample exact; fixed CLI option validation, BOM handling, and comma-grouped INR parsing.
 - What I learned / AGENTS.md change: Keep synthetic transactions only; record actual stage/model/effort; test CLI inputs as well as pure logic; don't claim the hosted workflow ran until it does.
+## 2026-12-03 — Tax and expense review ledger; dependency security remediation
+- Participant clarified the project focus: tax/expense summaries.
+- Added a transaction-level monthly report ledger so every user-categorized row can be reviewed beside category totals; report labels explicitly state that they are not tax classifications or tax advice.
+- The participant ran the project successfully on Node.js 26.14.0 and npm 11.21.3. Their initial install output reported 7 dependency advisories.
+- Upgraded csv-parse, Vitest, and Vite to patched major lines. Clean npm ci and audit then reported 0 vulnerabilities.
+- Local verification: 13 tests, ESLint, TypeScript typecheck/build, synthetic sample report, package pack, and isolated package install/run passed.
+- npm 11 still prints an esbuild install-script approval notice; no persistent allowScripts approval was added.
+- Model: GPT-6 (Codex, system-reported). Reasoning effort was not exposed in task context.

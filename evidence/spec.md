@@ -4,7 +4,7 @@
 CSV with date, description, amount columns; ordered JSON keyword/category rules; optional month, rules path, and output path.
 
 ## Outputs
-A monthly Markdown report with signed totals per category, transaction count, uncategorized rows, and duplicate groups.
+A monthly Markdown report with signed totals per category, a transaction-level review ledger, transaction count, uncategorized rows, and duplicate groups. Category names are user-defined and do not determine tax treatment.
 
 ## Edge cases
 - Duplicate key: normalized date + trimmed case-insensitive description + amount. List every row in a duplicate group; drop nothing.

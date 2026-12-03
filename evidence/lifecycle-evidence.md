@@ -4,14 +4,14 @@ The contest brief says the lifecycle starts at Understand and ends at Automate. 
 
 | Working stage | Concrete deliverable | Evidence | Status |
 | --- | --- | --- | --- |
-| Understand | Capture the specific monthly statement-sorting annoyance, user constraints, and success measure. | evidence/spec.md; participant detail still needed | In progress |
+| Understand | Capture the specific expense-summary annoyance, user constraints, and success measure. | evidence/spec.md; participant identified tax/expense summaries as the focus | In progress; sanitized examples and success measure pending |
 | Plan | Define inputs, outputs, privacy boundaries, edge cases, and the month plan. | evidence/spec.md; evidence/contest-plan.md | Done; exact workshop stage mapping pending |
-| Build | Implement CSV/rules parsing, categorization, duplicate detection, reports, and CLI options. | src/; rules.json; data/sample-statement.csv; commit history | Done for initial scope |
-| Test | Exercise parser, rules, summaries, duplicates, CLI arguments, and error cases. | tests/; session log; successful local run | npm ci; 13 tests passed |
-| Review | Run lint/typecheck, inspect generated output, and fix issues found by evidence. | eslint.config.js; npm test/lint/typecheck results in evidence/log.md; sample report run | Done for this iteration |
+| Build | Implement CSV/rules parsing, categorization, duplicate detection, reports, and CLI options. | src/; rules.json; data/sample-statement.csv; transaction ledger | Current CLI scope built; user-defined categories do not determine tax treatment |
+| Test | Exercise parser, rules, summaries, duplicates, CLI arguments, and error cases. | tests/; session log; clean install | npm ci; 13 tests passed on Node 26/npm 11 |
+| Review | Run lint/typecheck, inspect generated output, review privacy, and fix issues found by evidence. | evidence/security-audit.md; local report inspection; npm audit | 0 vulnerabilities; lint/typecheck passed |
 | Document | Explain Windows setup, privacy, rule editing, options, and project decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
-| Release | Produce a clean install path and a runnable tagged release or other accepted submission artifact. | GitHub repo and README | Pending participant Node setup and release preparation |
-| Automate | Run the scheduled synthetic report workflow and retain its artifact. | .github/workflows/monthly-report.yml | Hosted run passed on a7c0ae2; artifact recorded in evidence/automation-run.md |
+| Release | Produce a clean install path and a runnable tagged release or other accepted submission artifact. | npm package smoke install; hosted package artifact; README | Package smoke install passed; hosted artifact available |
+| Automate | Run the scheduled synthetic report workflow and retain its artifact. | .github/workflows/monthly-report.yml; evidence/automation-run.md | Hosted push workflow passed and retained package plus synthetic report artifacts |
 
 ## Mapping rule
 These working labels do not claim to be the official eight workshop stages. Keep the deliverables, then map them to the exact workshop wording when it is available.

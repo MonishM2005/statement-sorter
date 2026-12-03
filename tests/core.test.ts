@@ -52,9 +52,12 @@ describe('statement sorter', () => {
   });
 
   it('escapes table delimiters and labels blank descriptions in Markdown', () => {
-    const rows = categorize(parseStatement('date,description,amount\n2026-11-01,"Cafe | North",-2\n2026-11-01,"Cafe | North",-2\n2026-11-02,,-3'), []);
+    const rows = categorize(parseStatement('date,description,amount\n2026-11-01,"Cafe | North",-2\n2026-11-01,"Cafe | North",-2\n2026-11-02,,-3'), [{ keyword: 'Cafe', category: 'Meals' }]);
     const report = renderMarkdown(summarize(rows, '2026-11'));
     expect(report).toContain('Cafe \\| North');
+    expect(report).toContain('not tax classifications or tax advice');
+    expect(report).toContain('| 2026-11-01 | Cafe \\| North | Meals | -2.00 |');
+    expect(report).toContain('| 2026-11-02 | (missing description) | Uncategorized | -3.00 |');
     expect(report).toContain('(missing description)');
     expect(report).toContain('2 matching rows');
   });

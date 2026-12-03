@@ -109,10 +109,14 @@ export function renderMarkdown(summary: Summary): string {
   const lines = [
     '# Statement summary: ' + summary.month, '',
     'Transactions: **' + summary.transactions.length + '**', '',
+    '> Categories are user-defined labels, not tax classifications or tax advice.', '',
     '## Totals by category', '',
     '| Category | Count | Signed total (INR) |', '| --- | ---: | ---: |',
     ...summary.categoryTotals.map((item) => '| ' + markdownCell(item.category) + ' | ' + item.count + ' | ' + formatMoney(item.amount) + ' |'),
     '| **All categories** | **' + summary.transactions.length + '** | **' + formatMoney(summary.total) + '** |', '',
+    '## Transaction ledger', '',
+    '| Date | Description | Category | Signed amount (INR) |', '| --- | --- | --- | ---: |',
+    ...summary.transactions.map((item) => '| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + markdownCell(item.category ?? 'Uncategorized') + ' | ' + formatMoney(item.amount) + ' |'), '',
     '## Uncategorized transactions', '',
   ];
   if (summary.uncategorized.length === 0) lines.push('None.');

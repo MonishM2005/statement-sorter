@@ -19,7 +19,7 @@ Build the bank/UPI statement-sorter project from the SSH-linked Windows clone fo
 - The participant supplied the target project, Windows clone path, contest requirements, deadline window, and later identified tax/expense summaries as the problem focus.
 - The participant ran npm ci, tests, lint, typecheck, build, and the sample CLI locally on Node.js 26.14.0/npm 11.21.3 and shared the output. That exposed seven audit findings and npm 11 install-script notices.
 - The participant delegated the lifecycle framework because no stage list was available; the chosen project stages are clearly marked as non-canonical.
-- The participant has not yet chosen monthly review vs annual totals vs tax-preparer export, and has not supplied sanitized bank CSV headers/examples. Do not invent them.
+- The participant chose monthly review improvements and recurring expense/subscription flags. A personal success measure and sanitized bank-specific CSV example have not been supplied. Do not invent them.
 
 ### Findings, fixes, and outcomes
 
@@ -107,7 +107,7 @@ Make statement import useful with common generic bank CSV headers and separate d
 - Refactored CSV header selection, strict date normalization, and money parsing. Signed amount mode remains supported; split debit/credit mode turns withdrawals negative and deposits positive.
 - Added tests for generic date/narration/withdrawal/deposit headers, DD/MM, DD-MM, DD-MMM dates, ambiguous amount modes, and missing amounts.
 - Changed the synthetic demo to exercise these bank-export patterns and the recurring alias feature.
-- Clean-install verification passed: 19 tests, lint, typecheck, build, sample CLI, and npm audit (0 vulnerabilities). The v1.3.0 tarball installed in a clean Windows temp directory and produced the expected recurrence report; hosted release is pending.
+- Clean-install verification passed: 19 tests, lint, typecheck, build, sample CLI, and npm audit (0 vulnerabilities). The public v1.3.0 tarball was downloaded, its GitHub SHA-256 digest matched, and its CLI passed a clean Windows install/report smoke test. Main and release workflows passed.
 
 ### Model and effort
 

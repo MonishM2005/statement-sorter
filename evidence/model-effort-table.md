@@ -15,7 +15,7 @@ Record only model/effort settings visible in Codex. The task context identifies 
 
 | 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Support merchant references that vary across monthly statement rows without grouping broad categories | Added optional per-rule recurringKey, changing-reference regression coverage, and synthetic demo; 17 tests and v1.2.0 CI/release passed. A separate CSV import-mapping milestone is in progress. |
 
-| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Reduce import friction without claiming bank-specific compatibility that has not been validated | Added generic bank-header/date/debit-credit mapping and synthetic export fixture; clean-install 19-test gate, lint, typecheck, build, audit, and package smoke passed; v1.3.0 release pending. |
+| 2026-12-03 | Build, Test, Document, Automate | GPT-6 (Codex, system-reported) | Not exposed | Reduce import friction without claiming bank-specific compatibility that has not been validated | Added generic bank-header/date/debit-credit mapping and synthetic export fixture; 19-test clean-install gate, lint, typecheck, build, audit, and actual public v1.3.0 asset checksum/install/CLI smoke passed; hosted main and release workflows passed. |
 
 ## Workshop guidance if later supplied
 

@@ -3,7 +3,7 @@
 Record actual model and reasoning effort from the Codex UI for each session; do not infer settings that were not visible.
 
 ## 2026-12-03 — Foundation, implementation, verification, and CLI hardening
-- Stage(s): Working labels are Understand, Plan, Build, Test, Review, Document, Automate; exact contest mapping pending workshop materials.
+- Stage(s): Participant-authorized project labels are Understand, Plan, Design, Build, Test, Review, Document, Automate; canonical contest wording remains unconfirmed.
 - Model / reasoning effort: GPT-6 (Codex, system-reported) / not exposed in this task.
 - Why this setting: The environment supplied the model; no reasoning-effort choice was visible.
 - Prompt summary: Restart statement-sorter in the SSH clone for the contest, build a usable CLI with synthetic data, document the rubric, and verify it.
@@ -74,4 +74,4 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Broadened input from one normalized header set to common date/description aliases and signed amount or separate withdrawal/deposit fields; supports ISO and day-first date formats. Balance and reference columns remain extra data and are ignored.
 - Replaced the synthetic demo with a bank-style export that also exercises recurring alias grouping.
 - Added regression coverage for split columns, date normalization, ambiguous modes, missing amounts, and duplicate recognized headers.
-- Final clean-install verification: 19 tests, lint, typecheck, build, bank-style sample CLI, and npm audit (0 vulnerabilities) passed. The v1.3.0 tarball installed in a clean Windows temp directory and produced the expected recurring candidate.
+- Final clean-install verification: 19 tests, lint, typecheck, build, bank-style sample CLI, and npm audit (0 vulnerabilities) passed. The actual public v1.3.0 asset matched GitHub's SHA-256 digest, installed in a clean Windows temp directory, and produced the expected recurring candidate; main and release workflows passed.

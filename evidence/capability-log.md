@@ -32,3 +32,21 @@ Build the bank/UPI statement-sorter project from the SSH-linked Windows clone fo
 ### Model and effort
 
 Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.
+
+
+## 2026-12-03 ? Exact paise aggregation hardening
+
+### Prompt summary
+
+Prevent rounding drift in large INR transaction summaries while preserving the existing CSV and report workflow.
+
+### Capabilities and outcome
+
+- Refactored transaction amounts and monthly/category aggregates to exact integer paise using JavaScript BigInt.
+- Added a regression test with large values whose aggregate exceeds Number safe-integer precision; formatted report output remains exact and uses Indian digit grouping.
+- Verified on the linked Windows clone: 14 tests pass, lint, typecheck, build, sample CLI report generation, and npm audit (0 vulnerabilities).
+- Updated the design record. Left untracked user data and package archive out of the change.
+
+### Model and effort
+
+Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.

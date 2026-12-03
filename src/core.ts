@@ -1,14 +1,14 @@
 import { parse } from 'csv-parse/sync';
 
 export interface Rule { keyword: string; category: string }
-export interface Transaction { date: string; description: string; amount: number; category: string | null }
+export interface Transaction { date: string; description: string; amountCents: bigint; category: string | null }
 export interface Summary {
   month: string;
   transactions: Transaction[];
-  categoryTotals: { category: string; count: number; debits: number; credits: number; amount: number }[];
-  totalDebits: number;
-  totalCredits: number;
-  total: number;
+  categoryTotals: { category: string; count: number; debitCents: bigint; creditCents: bigint; netCents: bigint }[];
+  totalDebitCents: bigint;
+  totalCreditCents: bigint;
+  totalCents: bigint;
   uncategorized: Transaction[];
   duplicateGroups: Transaction[][];
 }
@@ -37,11 +37,18 @@ export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
     }
     const amountPattern = /^(?:[+-]?\d+(?:\.\d{1,2})?|[+-]?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|[+-]?\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?)$/;
     if (!amountPattern.test(text)) throw new Error('Row ' + (i + 2) + ': amount must be numeric, optionally grouped, with at most two decimal places.');
-    const amount = Number(text.replaceAll(',', ''));
-    if (!Number.isSafeInteger(Math.round(amount * 100))) {
+    const normalizedAmount = text.replaceAll(',', '');
+    const negative = normalizedAmount.startsWith('-');
+    const unsignedAmount = normalizedAmount.replace(/^[+-]/, '');
+    const [rawWhole = '0', fraction = ''] = unsignedAmount.split('.');
+    const whole = rawWhole.replace(/^0+(?=\d)/, '');
+    if (whole.length > 14) throw new Error('Row ' + (i + 2) + ': amount is outside the supported range.');
+    const absoluteCents = BigInt(whole) * 100n + BigInt(fraction.padEnd(2, '0') || '0');
+    if (absoluteCents > BigInt(Number.MAX_SAFE_INTEGER)) {
       throw new Error('Row ' + (i + 2) + ': amount is outside the supported range.');
     }
-    return { date, description, amount };
+    const amountCents = negative ? -absoluteCents : absoluteCents;
+    return { date, description, amountCents };
   });
 }
 
@@ -77,30 +84,37 @@ export function categorize(rows: Omit<Transaction, 'category'>[], rules: Rule[])
 
 export function summarize(transactions: Transaction[], month: string): Summary {
   const selected = transactions.filter((item) => item.date.startsWith(month + '-'));
-  const totals = new Map<string, { count: number; debitCents: number; creditCents: number; netCents: number }>();
+  const totals = new Map<string, { count: number; debitCents: bigint; creditCents: bigint; netCents: bigint }>();
+  let totalDebitCents = 0n;
+  let totalCreditCents = 0n;
+  let totalCents = 0n;
   for (const item of selected) {
     const name = item.category ?? 'Uncategorized';
-    const current = totals.get(name) ?? { count: 0, debitCents: 0, creditCents: 0, netCents: 0 };
-    const cents = Math.round(item.amount * 100);
+    const current = totals.get(name) ?? { count: 0, debitCents: 0n, creditCents: 0n, netCents: 0n };
+    const cents = item.amountCents;
     current.count += 1;
     current.netCents += cents;
-    if (cents < 0) current.debitCents -= cents;
-    else current.creditCents += cents;
+    totalCents += cents;
+    if (cents < 0n) {
+      current.debitCents -= cents;
+      totalDebitCents -= cents;
+    } else {
+      current.creditCents += cents;
+      totalCreditCents += cents;
+    }
     totals.set(name, current);
   }
   const categoryTotals = [...totals].map(([category, value]) => ({
-    category, count: value.count, debits: value.debitCents / 100, credits: value.creditCents / 100, amount: value.netCents / 100,
+    category, count: value.count, debitCents: value.debitCents, creditCents: value.creditCents, netCents: value.netCents,
   })).sort((a, b) => a.category.localeCompare(b.category));
   const groups = new Map<string, Transaction[]>();
   for (const item of selected) {
-    const key = [item.date, item.description.trim().toLocaleLowerCase('en'), formatMoney(item.amount)].join('|');
+    const key = [item.date, item.description.trim().toLocaleLowerCase('en'), item.amountCents.toString()].join('|');
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
   return {
     month, transactions: selected, categoryTotals,
-    totalDebits: selected.reduce((sum, item) => sum + Math.max(0, -Math.round(item.amount * 100)), 0) / 100,
-    totalCredits: selected.reduce((sum, item) => sum + Math.max(0, Math.round(item.amount * 100)), 0) / 100,
-    total: selected.reduce((sum, item) => sum + Math.round(item.amount * 100), 0) / 100,
+    totalDebitCents, totalCreditCents, totalCents,
     uncategorized: selected.filter((item) => item.category === null),
     duplicateGroups: [...groups.values()].filter((group) => group.length > 1),
   };
@@ -111,8 +125,13 @@ function markdownCell(value: string): string {
 }
 
 
-function formatMoney(amount: number): string {
-  return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+function formatCents(cents: bigint): string {
+  const negative = cents < 0n;
+  const absolute = negative ? -cents : cents;
+  const rupees = absolute / 100n;
+  const paise = (absolute % 100n).toString().padStart(2, '0');
+  const formattedRupees = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format(rupees);
+  return (negative ? '-' : '') + formattedRupees + '.' + paise;
 }
 
 export function renderMarkdown(summary: Summary): string {
@@ -122,23 +141,23 @@ export function renderMarkdown(summary: Summary): string {
     '> Categories are user-defined labels, not tax classifications or tax advice.', '',
     '## Totals by category', '',
     '| Category | Count | Debits (INR) | Credits (INR) | Net (INR) |', '| --- | ---: | ---: | ---: | ---: |',
-    ...summary.categoryTotals.map((item) => '| ' + markdownCell(item.category) + ' | ' + item.count + ' | ' + formatMoney(item.debits) + ' | ' + formatMoney(item.credits) + ' | ' + formatMoney(item.amount) + ' |'),
-    '| **All categories** | **' + summary.transactions.length + '** | **' + formatMoney(summary.totalDebits) + '** | **' + formatMoney(summary.totalCredits) + '** | **' + formatMoney(summary.total) + '** |', '',
+    ...summary.categoryTotals.map((item) => '| ' + markdownCell(item.category) + ' | ' + item.count + ' | ' + formatCents(item.debitCents) + ' | ' + formatCents(item.creditCents) + ' | ' + formatCents(item.netCents) + ' |'),
+    '| **All categories** | **' + summary.transactions.length + '** | **' + formatCents(summary.totalDebitCents) + '** | **' + formatCents(summary.totalCreditCents) + '** | **' + formatCents(summary.totalCents) + '** |', '',
     '## Transaction ledger', '',
     '| Date | Description | Category | Signed amount (INR) |', '| --- | --- | --- | ---: |',
-    ...summary.transactions.map((item) => '| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + markdownCell(item.category ?? 'Uncategorized') + ' | ' + formatMoney(item.amount) + ' |'), '',
+    ...summary.transactions.map((item) => '| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + markdownCell(item.category ?? 'Uncategorized') + ' | ' + formatCents(item.amountCents) + ' |'), '',
     '## Uncategorized transactions', '',
   ];
   if (summary.uncategorized.length === 0) lines.push('None.');
   else {
     lines.push('| Date | Description | Amount |', '| --- | --- | ---: |');
-    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + formatMoney(item.amount) + ' |');
+    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + formatCents(item.amountCents) + ' |');
   }
   lines.push('', '## Duplicate transactions', '');
   if (summary.duplicateGroups.length === 0) lines.push('None.');
   else for (const [index, group] of summary.duplicateGroups.entries()) {
     lines.push('### Duplicate group ' + (index + 1) + ' (' + group.length + ' matching rows)', '', '| Date | Description | Amount |', '| --- | --- | ---: |');
-    for (const item of group) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + formatMoney(item.amount) + ' |');
+    for (const item of group) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + formatCents(item.amountCents) + ' |');
     lines.push('');
   }
   return lines.join('\n').trimEnd() + '\n';

@@ -4,7 +4,7 @@
 - Public page reviewed on 2026-12-03: the invite carries the session date/slot, and submissions stay open for a short window afterward; the page does not show the participant-specific cutoff or canonical eight lifecycle labels. Check the invite/dashboard for the exact cutoff. [Contest page](https://www.geeksforgeeks.org/build-with-codex).
 - Required: public GitHub repo, commit history, AGENTS.md, Codex Evidence Pack, and a live URL or runnable release.
 - Project: statement-sorter CLI for user-defined tax/expense review, with synthetic demo data.
-- Runnable release: [GitHub Release v1.0.0](https://github.com/MonishM2005/statement-sorter/releases/tag/v1.0.0), published with an installable CLI tarball and smoke-tested from the public download.
+- Runnable release: [GitHub Release v1.1.0](https://github.com/MonishM2005/statement-sorter/releases/tag/v1.1.0), published with an installable CLI tarball and smoke-tested from the public download. The release includes recurring-debit review candidates and exact-paise aggregation.
 - Final checks: document all eight stages with real evidence; clean install; tests, lint, and typecheck pass; sample report generated; public repo contains no real financial data; runnable release instructions documented.
 - Weekly plan:
   - Dec 3-7: Understand the annoyance, confirm user needs, define boundaries and acceptance criteria.

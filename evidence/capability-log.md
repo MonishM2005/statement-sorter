@@ -69,7 +69,7 @@ Add a useful, explainable monthly review signal for likely recurring expense cha
 - Implemented a conservative historical pattern detector and report section; added positive and negative regression coverage and a synthetic three-month example.
 - Updated the spec, design heuristic, Windows README, lifecycle evidence, model log, and contributor instructions.
 - Local clean-install gate: 16 tests, lint, typecheck, build, sample CLI, and npm audit (0 vulnerabilities) passed.
-- Packed v1.1.0 and installed it in a fresh Windows temporary directory; its CLI produced the expected candidate and dates. SHA-256: D7463C6761B201A714C21B27988AA8FF0EB6A186820137F47ABFB289A6C2FF19. Hosted release verification is pending.
+- Packed v1.1.0 and installed it in a fresh Windows temporary directory; its CLI produced the expected candidate and dates. SHA-256: D7463C6761B201A714C21B27988AA8FF0EB6A186820137F47ABFB289A6C2FF19. The public v1.1.0 asset (6,608 bytes; SHA-256 D8515A5BA433BAD60BB09930859AD99B045322240EB58A202D3EC73A1FFD0B9E) was independently downloaded and smoke-tested on Windows. GitHub main and release workflows passed. Release: https://github.com/MonishM2005/statement-sorter/releases/tag/v1.1.0.
 
 ### Model and effort
 

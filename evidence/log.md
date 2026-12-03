@@ -49,3 +49,9 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Added two regression tests for positive detection, historical cutoff, variable amounts, and credits; added a synthetic three-month example and a Subscriptions rule.
 - Local verification: 16 tests, lint, typecheck, build, three synthetic monthly reports, and npm audit (0 vulnerabilities) passed. The November report shows the streaming-service candidate with its three dates and amounts.
 - Model: GPT-6 (Codex, system-reported); reasoning effort not exposed.
+
+
+## 2026-12-03 -- v1.1.0 release verified
+- Main checks passed for documentation commit 0784928; release workflow passed for tag v1.1.0.
+- Published asset was downloaded, installed in a clean Windows temporary directory, and verified against the synthetic three-month statement.
+- Release SHA-256: D8515A5BA433BAD60BB09930859AD99B045322240EB58A202D3EC73A1FFD0B9E.

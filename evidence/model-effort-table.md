@@ -17,7 +17,7 @@ Record only model/effort settings actually visible in Codex. Use the project’s
 | 2026-12-03 | Plan, Design, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Translate the participant-delegated lifecycle choice into reviewable project architecture and stage evidence | Added the selected eight-stage map and local data-flow/design record without claiming organizer wording |
 
 
-| 2026-12-03 | Build, Test, Review, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Make recurring-expense detection deterministic, explainable, and conservative for the monthly-review goal | Participant selected recurring expense/subscription flags; 16 tests, lint, typecheck, build, synthetic monthly reports, and audit passed locally |
+| 2026-12-03 | Build, Test, Review, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Make recurring-expense detection deterministic, explainable, and conservative for the monthly-review goal | Participant selected recurring expense/subscription flags; local 16-test clean install and package smoke passed; v1.1.0 workflows passed and its public tarball smoke-tested on Windows |
 
 ## Workshop guidance if later supplied
 No canonical stage list or model-effort guidance was supplied in the participant’s materials. The project’s chosen stage framework and visible model/effort records are documented above.

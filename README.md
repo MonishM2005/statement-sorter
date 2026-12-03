@@ -20,7 +20,7 @@ Edit rules.json to change categories. Rules are checked in order, case-insensiti
 
 ## Contest evidence
 
-The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See evidence/. Add the exact stage names and settings from your workshop; this repository leaves unknown details unfilled.
+The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See evidence/ and the rubric evidence map. Add the exact stage names and settings from your workshop; this repository leaves unknown details unfilled.
 
 The contest timeline is one month from the workshop day. Record the workshop date and submission deadline in evidence/contest-plan.md.
 

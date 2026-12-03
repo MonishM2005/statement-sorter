@@ -16,7 +16,7 @@ export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
   try {
     rows = parse(csv, { bom: true, skip_empty_lines: true }) as string[][];
   } catch (error) {
-    throw new Error('Invalid CSV: ' + (error instanceof Error ? error.message : String(error)));
+    throw new Error('Invalid CSV: ' + (error instanceof Error ? error.message : String(error)), { cause: error });
   }
   if (rows.length === 0) throw new Error('CSV is empty; expected a header row.');
   const headers = (rows[0] ?? []).map((header) => header.trim().toLowerCase());
@@ -31,7 +31,11 @@ export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
       throw new Error('Row ' + (i + 2) + ': date must be a real YYYY-MM-DD date.');
     }
     if (!/^[+-]?\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('Row ' + (i + 2) + ': amount must be numeric with at most two decimal places.');
-    return { date, description, amount: Number(text) };
+    const amount = Number(text);
+    if (!Number.isSafeInteger(Math.round(amount * 100))) {
+      throw new Error('Row ' + (i + 2) + ': amount is outside the supported range.');
+    }
+    return { date, description, amount };
   });
 }
 
@@ -81,6 +85,10 @@ export function summarize(transactions: Transaction[], month: string): Summary {
   };
 }
 
+function markdownCell(value: string): string {
+  return value.replaceAll('\\', '\\\\').replaceAll('|', '\\|').replace(/[\r\n]+/g, ' ');
+}
+
 export function renderMarkdown(summary: Summary): string {
   const lines = [
     '# Statement summary: ' + summary.month, '',
@@ -94,13 +102,13 @@ export function renderMarkdown(summary: Summary): string {
   if (summary.uncategorized.length === 0) lines.push('None.');
   else {
     lines.push('| Date | Description | Amount |', '| --- | --- | ---: |');
-    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + (item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
+    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
   }
   lines.push('', '## Duplicate transactions', '');
   if (summary.duplicateGroups.length === 0) lines.push('None.');
   else for (const [index, group] of summary.duplicateGroups.entries()) {
-    lines.push('### Duplicate group ' + (index + 1), '', '| Date | Description | Amount |', '| --- | --- | ---: |');
-    for (const item of group) lines.push('| ' + item.date + ' | ' + (item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
+    lines.push('### Duplicate group ' + (index + 1) + ' (' + group.length + ' matching rows)', '', '| Date | Description | Amount |', '| --- | --- | ---: |');
+    for (const item of group) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
     lines.push('');
   }
   return lines.join('\n').trimEnd() + '\n';

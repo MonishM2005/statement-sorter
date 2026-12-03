@@ -14,13 +14,13 @@ Install Node.js 22 or newer, then open a new PowerShell window:
     npm run typecheck
     npm start -- data/sample-statement.csv
 
-The report is written under reports. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are signed: negative means debit and positive means credit. Quoted commas in descriptions are supported.
+The report is written under reports. Pass --month YYYY-MM to select one month, --rules PATH to select a rule file, or --out PATH to choose the report destination. Invalid flags and missing option values produce clear errors. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are INR and signed: negative means debit and positive means credit. Standard and Indian comma grouping are accepted. Quoted commas in descriptions are supported.
 
-Edit rules.json to change categories. Rules are checked in order, case-insensitively; the first keyword match wins. Duplicate identity uses date, normalized description, and amount. Reports retain every transaction.
+The generated report formats INR totals using Indian digit grouping. Edit rules.json to change categories. Rules are checked in order, case-insensitively; the first keyword match wins. Duplicate identity uses date, normalized description, and amount. Reports retain every transaction.
 
 ## Contest evidence
 
-The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See evidence/ and the rubric evidence map. Add the exact stage names and settings from your workshop; this repository leaves unknown details unfilled.
+The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See evidence/, the [lifecycle evidence map](evidence/lifecycle-evidence.md), and the rubric evidence map. Add the exact stage names and settings from your workshop; this repository leaves unknown details unfilled.
 
 The contest timeline is one month from the workshop day. Record the workshop date and submission deadline in evidence/contest-plan.md.
 

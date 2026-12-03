@@ -4,14 +4,24 @@
 A local CLI that categorizes bank and UPI statement CSVs, flags duplicates and uncategorized rows, and creates monthly Markdown reports.
 
 ## Stack and commands
-- Node.js 22+, TypeScript, Vitest
+- Node.js 22+, TypeScript, Vitest, ESLint
 - Install: npm install
 - Test: npm test
+- Lint: npm run lint
 - Typecheck: npm run typecheck
 - Run: npm start -- data/sample-statement.csv
 
 ## Working rules
 - Use only synthetic statement data in Git. Never commit real financial data.
 - Keep parsing, categorization, duplicate detection, and summaries easy to test.
-- Add tests for behavior changes.
+- Every new rule or feature needs a test.
+- Reject unknown CLI flags and test malformed or missing options.
 - Record observed lifecycle stage, model, reasoning effort, prompt summary, and outcome in evidence/. Do not guess workshop stage names or model settings.
+- Commit after each logical step with a descriptive message.
+
+## Known pitfalls
+- Negative amounts are debits and positive amounts are credits; retain the sign in summaries.
+- CSV descriptions may contain quoted commas or line breaks; use a CSV parser.
+- Amounts may use Western or Indian comma grouping, but malformed grouping must be rejected.
+- Duplicate identity is normalized date + case-insensitive trimmed description + numeric amount.
+- All sample transactions and generated screenshots must remain synthetic.

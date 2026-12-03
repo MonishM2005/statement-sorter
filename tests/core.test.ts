@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categorize, parseStatement, renderMarkdown, summarize, validateRules } from '../src/core.js';
+import { categorize, parseRulesJson, parseStatement, renderMarkdown, summarize, validateRules } from '../src/core.js';
 
 describe('statement sorter', () => {
   it('parses quoted commas, signed amounts, and blank descriptions', () => {
@@ -16,6 +16,19 @@ describe('statement sorter', () => {
     expect(() => parseStatement('date,description,amount\n2026-11-01,SHOP,' + '9'.repeat(400))).toThrow('supported range');
   });
 
+  it('parses BOM-prefixed rules JSON and rejects malformed JSON', () => {
+    expect(parseRulesJson(String.fromCharCode(0xfeff) + '[{"keyword":"UPI","category":"Food"}]')).toEqual([
+      { keyword: 'UPI', category: 'Food' },
+    ]);
+    expect(() => parseRulesJson('{bad')).toThrow('invalid JSON');
+  });
+  it('accepts valid Western and Indian comma-grouped amounts', () => {
+    expect(parseStatement('date,description,amount\n2026-11-01,SHOP,"-1,234.50"\n2026-11-02,SHOP,"1,23,456.78"')).toEqual([
+      { date: '2026-11-01', description: 'SHOP', amount: -1234.5 },
+      { date: '2026-11-02', description: 'SHOP', amount: 123456.78 },
+    ]);
+    expect(() => parseStatement('date,description,amount\n2026-11-01,SHOP,"12,34"')).toThrow('optionally grouped');
+  });
   it('uses the first case-insensitive rule match and validates rules', () => {
     const rows = parseStatement('date,description,amount\n2026-11-01,upi/swiggy,-10');
     const rules = validateRules([{ keyword: 'SWIGGY', category: 'Food' }, { keyword: 'UPI', category: 'Other' }]);

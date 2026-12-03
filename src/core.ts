@@ -30,8 +30,9 @@ export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.valueOf()) || parsedDate.toISOString().slice(0, 10) !== date) {
       throw new Error('Row ' + (i + 2) + ': date must be a real YYYY-MM-DD date.');
     }
-    if (!/^[+-]?\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('Row ' + (i + 2) + ': amount must be numeric with at most two decimal places.');
-    const amount = Number(text);
+    const amountPattern = /^(?:[+-]?\d+(?:\.\d{1,2})?|[+-]?\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|[+-]?\d{1,2}(?:,\d{2})*,\d{3}(?:\.\d{1,2})?)$/;
+    if (!amountPattern.test(text)) throw new Error('Row ' + (i + 2) + ': amount must be numeric, optionally grouped, with at most two decimal places.');
+    const amount = Number(text.replaceAll(',', ''));
     if (!Number.isSafeInteger(Math.round(amount * 100))) {
       throw new Error('Row ' + (i + 2) + ': amount is outside the supported range.');
     }
@@ -51,6 +52,16 @@ export function validateRules(input: unknown): Rule[] {
   });
 }
 
+
+export function parseRulesJson(text: string): Rule[] {
+  let value: unknown;
+  try {
+    value = JSON.parse(text.replace(/^\uFEFF/, '')) as unknown;
+  } catch (error) {
+    throw new Error('Rules file contains invalid JSON.', { cause: error });
+  }
+  return validateRules(value);
+}
 export function categorize(rows: Omit<Transaction, 'category'>[], rules: Rule[]): Transaction[] {
   return rows.map((row) => {
     const description = row.description.toLocaleUpperCase('en');
@@ -74,7 +85,7 @@ export function summarize(transactions: Transaction[], month: string): Summary {
   })).sort((a, b) => a.category.localeCompare(b.category));
   const groups = new Map<string, Transaction[]>();
   for (const item of selected) {
-    const key = [item.date, item.description.trim().toLocaleLowerCase('en'), item.amount.toFixed(2)].join('|');
+    const key = [item.date, item.description.trim().toLocaleLowerCase('en'), formatMoney(item.amount)].join('|');
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
   return {
@@ -89,26 +100,31 @@ function markdownCell(value: string): string {
   return value.replaceAll('\\', '\\\\').replaceAll('|', '\\|').replace(/[\r\n]+/g, ' ');
 }
 
+
+function formatMoney(amount: number): string {
+  return new Intl.NumberFormat('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(amount);
+}
+
 export function renderMarkdown(summary: Summary): string {
   const lines = [
     '# Statement summary: ' + summary.month, '',
     'Transactions: **' + summary.transactions.length + '**', '',
     '## Totals by category', '',
-    '| Category | Count | Signed total |', '| --- | ---: | ---: |',
-    ...summary.categoryTotals.map((item) => '| ' + item.category.replaceAll('|', '\\|') + ' | ' + item.count + ' | ' + item.amount.toFixed(2) + ' |'),
-    '| **All categories** | **' + summary.transactions.length + '** | **' + summary.total.toFixed(2) + '** |', '',
+    '| Category | Count | Signed total (INR) |', '| --- | ---: | ---: |',
+    ...summary.categoryTotals.map((item) => '| ' + markdownCell(item.category) + ' | ' + item.count + ' | ' + formatMoney(item.amount) + ' |'),
+    '| **All categories** | **' + summary.transactions.length + '** | **' + formatMoney(summary.total) + '** |', '',
     '## Uncategorized transactions', '',
   ];
   if (summary.uncategorized.length === 0) lines.push('None.');
   else {
     lines.push('| Date | Description | Amount |', '| --- | --- | ---: |');
-    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
+    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + formatMoney(item.amount) + ' |');
   }
   lines.push('', '## Duplicate transactions', '');
   if (summary.duplicateGroups.length === 0) lines.push('None.');
   else for (const [index, group] of summary.duplicateGroups.entries()) {
     lines.push('### Duplicate group ' + (index + 1) + ' (' + group.length + ' matching rows)', '', '| Date | Description | Amount |', '| --- | --- | ---: |');
-    for (const item of group) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
+    for (const item of group) lines.push('| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + formatMoney(item.amount) + ' |');
     lines.push('');
   }
   return lines.join('\n').trimEnd() + '\n';

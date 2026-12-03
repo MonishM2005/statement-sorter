@@ -5,3 +5,10 @@ reports/
 *.real.csv
 
 release/
+
+# Treat statement data as private by default; explicitly allow the synthetic fixture only.
+data/*.csv
+!data/sample-statement.csv
+
+# Do not accidentally commit locally packed release archives.
+*.tgz

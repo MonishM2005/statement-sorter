@@ -8,3 +8,11 @@
 - npm 11 install-script notice: esbuild 0.28.2 remains unapproved by the project allowScripts policy. The clean install and commands passed without changing that persistent policy.
 
 Advisories consulted: [csv-parse prototype replacement advisory](https://github.com/adaltas/node-csv/security/advisories/GHSA-8cw4-87c7-c6xx), [Vitest arbitrary file access advisory](https://github.com/vitest-dev/vitest/security/advisories/GHSA-5xrq-8626-4rwp).
+
+
+## Git-history privacy check
+
+- Reviewed committed file paths across reachable history; the only committed CSV path is the intentionally synthetic `data/sample-statement.csv`.
+- A targeted diff scan found no common private-key/token markers and no 9-to-18-digit identifiers in committed CSV changes. This is a focused check, not a substitute for a full external secret scanner.
+- Added ignore rules for statement CSVs and local .tgz archives by default; retained the already tracked synthetic fixture.
+- The untracked local `data/indian-sample-statement.csv` was not opened, staged, or uploaded.

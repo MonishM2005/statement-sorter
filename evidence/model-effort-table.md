@@ -1,24 +1,18 @@
 # Model and reasoning-effort record
 
-Record only model/effort settings actually visible in Codex. Use the project’s chosen stages from evidence/lifecycle-evidence.md without claiming they are official workshop terms; add official guidance if the participant later receives it.
+Record only model/effort settings visible in Codex. The task context identifies GPT-6; it does not expose a reasoning-effort setting. The lifecycle names below are the participant-authorized project map, not confirmed official workshop labels.
 
-| Date | Project lifecycle stage | Model | Reasoning effort | Why this setting | Deliverable / result |
+| Date | Project lifecycle stage | Model | Reasoning effort | Why this fit | Deliverable / result |
 | --- | --- | --- | --- | --- | --- |
-| 2026-12-03 | Build, Test, Review; chosen map | GPT-6 (Codex, system-reported) | Not exposed in task context | The environment supplied the model; effort was not visible | Initial run: 13 tests; later precision and recurrence improvements are recorded below. CI passed on ca665a0. |
-
-| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Focused the report on auditable expense review; effort setting remained unavailable | Added categorized transaction ledger and explicit tax boundary after participant identified tax/expense summaries as the target |
-
-| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Made refunds and outgoing expenses visible as separate figures without hiding net cash movement | Added per-category debit, credit, and net totals; mixed-sign and zero-month tests pass |
-
-| 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed in task context | Avoid silent ambiguity before calculating expense totals | Reject duplicate required CSV headers and add regression coverage |
-
-| 2026-12-03 | Automate, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Provide a durable one-click download and verify the same artifact users will install | Published v1.0.0 with GitHub Actions; downloaded and smoke-tested release tarball on Windows |
-
-| 2026-12-03 | Plan, Design, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Translate the participant-delegated lifecycle choice into reviewable project architecture and stage evidence | Added the selected eight-stage map and local data-flow/design record without claiming organizer wording |
-
-
-| 2026-12-03 | Build, Test, Review, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Make recurring-expense detection deterministic, explainable, and conservative for the monthly-review goal | Participant selected recurring expense/subscription flags; local 16-test clean install and package smoke passed; v1.1.0 workflows passed and its public tarball smoke-tested on Windows |
+| 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed | The environment supplied the model; no effort selector was visible | Foundation CLI, tests, lint, typecheck, synthetic report, and hosted CI passed. |
+| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Focused the output on auditable expense review | Added the categorized ledger and explicit tax boundary. |
+| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Show refunds and outgoing expenses without hiding net movement | Added debit, credit, and net totals with mixed-sign and empty-month tests. |
+| 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed | Avoid ambiguity before calculating totals | Reject duplicate required CSV headers and add regression coverage. |
+| 2026-12-03 | Automate, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Deliver and verify an installable package | Published and Windows-smoke-tested v1.0.0. |
+| 2026-12-03 | Plan, Design, Document | GPT-6 (Codex, system-reported) | Not exposed | Turn the participant-delegated lifecycle choice into reviewable evidence | Added the selected eight-stage map and architecture record. |
+| 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed | Avoid floating-point drift in rupee aggregation | Switched to exact integer paise; 14 tests passed and main CI was green. |
+| 2026-12-03 | Understand, Build, Test, Document, Automate | GPT-6 (Codex, system-reported) | Not exposed | Address the participant-selected recurring-charge review need with an explainable signal | Added conservative recurring-debit candidates, research/limitations, 16 tests, and released v1.1.0 with successful CI and Windows asset smoke test. |
 
 ## Workshop guidance if later supplied
-No canonical stage list or model-effort guidance was supplied in the participant’s materials. The project’s chosen stage framework and visible model/effort records are documented above.
-| 2026-12-03 | Build, Test, Review, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Make recurring-expense detection deterministic, explainable, and conservative for the monthly-review goal | Participant selected recurring expense/subscription flags; 16 tests, lint, typecheck, build, synthetic monthly reports, and audit passed locally |
+
+No canonical stage list or model-effort guidance has been supplied by the participant. The project map and unavailable model settings are recorded honestly above.

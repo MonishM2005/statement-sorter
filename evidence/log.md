@@ -55,3 +55,10 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Main checks passed for documentation commit 0784928; release workflow passed for tag v1.1.0.
 - Published asset was downloaded, installed in a clean Windows temporary directory, and verified against the synthetic three-month statement.
 - Release SHA-256: D8515A5BA433BAD60BB09930859AD99B045322240EB58A202D3EC73A1FFD0B9E.
+
+
+## 2026-12-03 -- Evidence pack and local privacy hardening
+- Repaired the model/effort table so all recorded sessions are inside the table.
+- Checked contest deliverables and marked verified evidence; submission cutoff and final submission remain participant actions.
+- Added default Git ignores for statement CSVs and local package tarballs.
+- Reviewed committed file names and ran a targeted Git-history pattern scan; only the synthetic CSV is committed and no checked credential or long numeric identifier patterns were found.

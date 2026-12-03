@@ -5,7 +5,8 @@ A local CLI that categorizes bank and UPI statement CSVs, flags duplicates and u
 
 ## Stack and commands
 - Node.js 22+, TypeScript, Vitest, ESLint
-- Install: npm install
+- Clean install: npm ci
+- Update dependencies: npm install
 - Test: npm test
 - Lint: npm run lint
 - Typecheck: npm run typecheck

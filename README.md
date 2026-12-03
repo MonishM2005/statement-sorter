@@ -9,8 +9,9 @@ The repository uses synthetic transactions only. The tool runs locally and does 
 Install Node.js 22 or newer, then open a new PowerShell window:
 
     cd C:\Users\monis\statement-sorter
-    npm install
+    npm ci
     npm test
+    npm run lint
     npm run typecheck
     npm start -- data/sample-statement.csv
 

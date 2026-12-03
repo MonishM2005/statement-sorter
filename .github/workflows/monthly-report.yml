@@ -1,5 +1,7 @@
-name: Monthly synthetic report
+name: Checks and synthetic monthly report
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '0 3 1 * *'
   workflow_dispatch:
@@ -13,7 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+          cache: npm
+      - run: npm ci
       - run: npm test
       - run: npm run lint
       - run: npm run typecheck

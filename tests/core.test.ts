@@ -146,11 +146,17 @@ describe('statement sorter', () => {
     expect(report).toContain('| 2026-11-02 | (missing description) | Uncategorized | -3.00 |');
     expect(report).toContain('(missing description)');
     expect(report).toContain('2 matching rows');
+    expect(report).toContain('| Uncategorized transactions | 1 | Add or adjust a rule in rules.json, then rerun the report. |');
+    expect(report).toContain('| Possible recurring debit candidates | 0 | None. |');
+    expect(report).toContain('| Duplicate groups | 1 | Compare each group with the bank statement; all rows are retained. |');
   });
 
   it('renders a valid empty-month report', () => {
     const report = renderMarkdown(summarize([], '2026-11'));
     expect(report).toContain('Transactions: **0**');
+    expect(report).toContain('| Uncategorized transactions | 0 | None. |');
+    expect(report).toContain('| Possible recurring debit candidates | 0 | None. |');
+    expect(report).toContain('| Duplicate groups | 0 | None. |');
     expect(report).toContain('| **All categories** | **0** | **0.00** | **0.00** | **0.00** |');
   });
 });

@@ -75,3 +75,11 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Replaced the synthetic demo with a bank-style export that also exercises recurring alias grouping.
 - Added regression coverage for split columns, date normalization, ambiguous modes, missing amounts, and duplicate recognized headers.
 - Final clean-install verification: 19 tests, lint, typecheck, build, bank-style sample CLI, and npm audit (0 vulnerabilities) passed. The actual public v1.3.0 asset matched GitHub's SHA-256 digest, installed in a clean Windows temp directory, and produced the expected recurring candidate; main and release workflows passed.
+
+
+## 2026-12-03 -- Monthly review checklist and Windows CSV guidance
+- Added a report-front checklist with counts and next steps for uncategorized rows, possible recurring debit candidates, and duplicate groups. Duplicate rows remain visible and are never removed automatically.
+- Clarified that bank export options vary, the CLI accepts CSV only, and the user runs it against a local downloaded file path. Added a Windows example and an Excel-to-CSV UTF-8 fallback; no statement upload is involved.
+- The participant steered the project back to CLI-first implementation; GUI work is deferred until the tested core is stable.
+- Verification on the cloned Windows repository: 19 tests passed, lint and typecheck passed, CLI build passed, `npm audit --audit-level=low` reported 0 vulnerabilities, and the synthetic sample generated September, October, and November reviews. Inspected the November report's checklist and totals.
+- Model: GPT-6 (Codex, system-reported); reasoning effort was not exposed.

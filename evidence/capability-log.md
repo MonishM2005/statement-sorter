@@ -34,6 +34,23 @@ Build the bank/UPI statement-sorter project from the SSH-linked Windows clone fo
 Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.
 
 
+## 2026-12-03 — Report review checklist and bank CSV workflow
+
+### Prompt summary
+
+Improve the monthly expense review. Clarify whether users can rely on bank CSV exports and how a local statement file reaches the CLI. The participant chose a CLI-first core and deferred the GUI until later.
+
+### Capabilities and outcome
+
+- Added a count-based checklist to each generated report with concrete next steps for uncategorized rows, recurring candidates, and duplicate groups.
+- Documented Windows bank-site export steps, local file-path usage, CSV-only support, Excel-to-CSV fallback, and privacy boundaries.
+- Ran 19 tests, lint, typecheck, CLI build, synthetic multi-month CLI generation, and dependency audit; all passed, with 0 reported vulnerabilities. Reviewed the generated November report.
+
+### Model and effort
+
+Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.
+
+
 ## 2026-12-03 ? Exact paise aggregation hardening
 
 ### Prompt summary

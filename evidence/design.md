@@ -10,7 +10,7 @@ flowchart LR
   PARSE --> MATCH[Apply first matching user rule]
   MATCH --> MONTH[Select each month]
   MONTH --> SUMMARY[Aggregate exact paise; retain rows; flag duplicates, uncategorized rows, and recurring candidates from history]
-  SUMMARY --> REPORT[Render Markdown totals and transaction ledger]
+  SUMMARY --> REPORT[Render Markdown review checklist, totals, and transaction ledger]
   REPORT --> LOCAL[Write reports locally]
 ```
 
@@ -34,7 +34,7 @@ flowchart LR
 
 - Malformed dates/amounts, missing required headers, duplicate recognized headers, and ambiguous amount modes fail with clear errors.
 - Quoted CSV commas and blank descriptions are handled without losing records.
-- Monthly reports include category debits, credits, net totals, every transaction, uncategorized rows, duplicate groups, and recurring-pattern candidates when three matching monthly debits are available.
+- Monthly reports start with a review checklist that counts uncategorized transactions, duplicate groups, and recurring candidates and gives a conservative next step for each; they include category debits, credits, net totals, every transaction, and the detailed finding sections.
 - Tests cover signed amounts, refunds, empty months, CSV edge cases, categorization, and Markdown escaping.
 
 ## Recurring-candidate heuristic

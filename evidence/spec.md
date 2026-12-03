@@ -10,7 +10,7 @@ CSV with recognized date and description/narration headers plus a signed amount 
 
 ## Outputs
 
-A monthly Markdown report with category debit, credit, and net totals; a transaction-level review ledger; transaction count; uncategorized rows; duplicate groups; and possible recurring monthly debit candidates when sufficient history exists. Category names are user-defined and do not determine tax treatment.
+A monthly Markdown report with a count-based review checklist and suggested next steps; category debit, credit, and net totals; a transaction-level review ledger; transaction count; uncategorized rows; duplicate groups; and possible recurring monthly debit candidates when sufficient history exists. Category names are user-defined and do not determine tax treatment.
 
 ## Privacy and scope
 

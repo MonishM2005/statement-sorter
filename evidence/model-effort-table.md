@@ -13,6 +13,12 @@ Record only model/effort settings visible in Codex. The task context identifies 
 | 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed | Avoid floating-point drift in rupee aggregation | Switched to exact integer paise; 14 tests passed and main CI was green. |
 | 2026-12-03 | Understand, Build, Test, Document, Automate | GPT-6 (Codex, system-reported) | Not exposed | Address the participant-selected recurring-charge review need with an explainable signal | Added conservative recurring-debit candidates, research/limitations, 16 tests, and released v1.1.0 with successful CI and Windows asset smoke test. |
 
+| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Support merchant references that vary across monthly statement rows without grouping broad categories | Added optional per-rule recurringKey, changing-reference regression coverage, and synthetic demo; 17 tests and local quality gates passed; v1.2.0 release pending. |
+
 ## Workshop guidance if later supplied
 
 No canonical stage list or model-effort guidance has been supplied by the participant. The project map and unavailable model settings are recorded honestly above.
+
+## Selection rule for future sessions (not retrospective)
+
+When the Codex surface offers a choice, start ordinary coding and feature work at medium effort; use higher effort for unusually complex debugging, architecture, or security review only when the quality need justifies the added time. OpenAI's current model-selection guidance recommends GPT-6.2 Sol for most Codex coding work, GPT-6.2 Astra for complex projects, and GPT-6 Luna for small repeatable tasks. Treat this as a starting point and compare results, not as a setting used in earlier sessions. [OpenAI model-selection guidance](https://developers.openai.com/api/docs/guides/model-selection) and [reasoning-effort guidance](https://developers.openai.com/api/docs/guides/reasoning).

@@ -6,7 +6,7 @@ The participant selected tax/expense summaries, monthly review improvements, and
 
 ## Inputs
 
-CSV with date, description, and amount columns; ordered JSON keyword/category rules; optional month, rules path, and output path.
+CSV with date, description, and amount columns; ordered JSON keyword/category rules with an optional recurrence alias; optional month, rules path, and output path.
 
 ## Outputs
 

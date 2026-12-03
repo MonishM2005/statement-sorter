@@ -5,5 +5,5 @@
   { "keyword": "UBER", "category": "Transport" },
   { "keyword": "AMAZON", "category": "Shopping" },
   { "keyword": "SALARY", "category": "Income" },
-  { "keyword": "STREAMING", "category": "Subscriptions" }
+  { "keyword": "STREAMING", "category": "Subscriptions", "recurringKey": "Streaming service" }
 ]

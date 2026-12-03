@@ -19,7 +19,7 @@ flowchart LR
 - `src/cli-args.ts` validates user-facing options without file I/O.
 - `src/cli.ts` reads local input, chooses months, and writes reports.
 - `src/core.ts` parses CSV and rules, categorizes transactions, computes monthly debit/credit/net totals, detects duplicates, and renders Markdown.
-- `rules.json` is an ordered, user-editable keyword-to-category list; the first case-insensitive match wins.
+- `rules.json` is an ordered, user-editable keyword-to-category list; the first case-insensitive match wins. An optional per-rule `recurringKey` can group changing reference IDs for a merchant without merging an entire broad category.
 
 ## Data and privacy decisions
 
@@ -39,11 +39,11 @@ flowchart LR
 
 ## Recurring-candidate heuristic
 
-- Group negative transactions by trimmed, whitespace-collapsed, case-insensitive exact description. Ignore repeated identical rows for the detector while retaining them in reports.
+- Group negative transactions by a rule-provided `recurringKey` when set; otherwise use the trimmed, whitespace-collapsed, case-insensitive exact description. Ignore repeated identical rows for the detector while retaining them in reports.
 - Flag a possible recurring debit only after three debits occur 25 to 35 days apart, with the three amounts within 10% of their median. Use only transactions dated on or before the report month.
 - Label these as candidates for manual review, never confirmed subscriptions or tax classifications. Require several months of statement history; no external data or machine-learning inference is used.
 
 ## Open product questions
 
-- The participant chose monthly review improvements and selected recurring expense/subscription flags as the next feature. The preferred criteria and amount tolerance may be refined after reviewing the synthetic example.
+- The participant chose monthly review improvements and selected recurring expense/subscription flags. A per-rule alias was added for changing transaction reference IDs; the heuristic and amount tolerance remain explicit and may be refined with sanitized user examples.
 - No real statement sample or sanitized bank-specific header set has been provided, so bank-specific CSV adaptations are not assumed.

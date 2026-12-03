@@ -35,6 +35,7 @@ describe('statement sorter', () => {
     const rules = validateRules([{ keyword: 'SWIGGY', category: 'Food' }, { keyword: 'UPI', category: 'Other' }]);
     expect(categorize(rows, rules)[0]?.category).toBe('Food');
     expect(() => validateRules([{ keyword: '', category: 'Food' }])).toThrow('non-empty keyword and category');
+    expect(() => validateRules([{ keyword: 'NETFLIX', category: 'Subscriptions', recurringKey: '  ' }])).toThrow('recurringKey must be a non-empty string');
   });
 
   it('keeps signed totals, filters the month, and reports exact duplicates', () => {
@@ -70,6 +71,22 @@ describe('statement sorter', () => {
     expect(renderMarkdown(summary)).toContain('Possible recurring monthly debits');
     expect(renderMarkdown(summary)).toContain('2026-09-15: -649.00; 2026-10-15: -649.00; 2026-11-15: -649.00');
     expect(summarize(rows, '2026-10').recurringCandidates).toHaveLength(0);
+  });
+
+  it('uses an explicit recurring alias when statement reference IDs change', () => {
+    const csv = [
+      'date,description,amount',
+      '2026-09-15,STREAMING/AUTOPAY/REF-101,-649.00',
+      '2026-10-15,STREAMING/AUTOPAY/REF-204,-649.00',
+      '2026-11-15,STREAMING/AUTOPAY/REF-309,-649.00',
+    ].join('\n');
+    const aliasRules = parseRulesJson('[{"keyword":"STREAMING","category":"Subscriptions","recurringKey":"Streaming service"}]');
+    const categorized = categorize(parseStatement(csv), aliasRules);
+    const summary = summarize(categorized, '2026-11');
+    expect(summary.recurringCandidates).toMatchObject([{ description: 'Streaming service', category: 'Subscriptions' }]);
+    expect(renderMarkdown(summary)).toContain('| Streaming service | Subscriptions |');
+    const withoutAlias = categorize(parseStatement(csv), [{ keyword: 'STREAMING', category: 'Subscriptions' }]);
+    expect(summarize(withoutAlias, '2026-11').recurringCandidates).toHaveLength(0);
   });
 
   it('does not label variable amounts or credits as recurring debits', () => {

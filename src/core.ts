@@ -1,7 +1,7 @@
 import { parse } from 'csv-parse/sync';
 
-export interface Rule { keyword: string; category: string }
-export interface Transaction { date: string; description: string; amountCents: bigint; category: string | null }
+export interface Rule { keyword: string; category: string; recurringKey?: string }
+export interface Transaction { date: string; description: string; amountCents: bigint; category: string | null; recurringKey?: string }
 export interface RecurringCandidate { description: string; category: string | null; charges: Transaction[] }
 export interface Summary {
   month: string;
@@ -62,7 +62,10 @@ export function validateRules(input: unknown): Rule[] {
     if (typeof value.keyword !== 'string' || !value.keyword.trim() || typeof value.category !== 'string' || !value.category.trim()) {
       throw new Error('Rule ' + (i + 1) + ' needs non-empty keyword and category strings.');
     }
-    return { keyword: value.keyword.trim(), category: value.category.trim() };
+    if (value.recurringKey !== undefined && (typeof value.recurringKey !== 'string' || !value.recurringKey.trim())) {
+      throw new Error('Rule ' + (i + 1) + ' recurringKey must be a non-empty string when provided.');
+    }
+    return { keyword: value.keyword.trim(), category: value.category.trim(), ...(typeof value.recurringKey === 'string' ? { recurringKey: value.recurringKey.trim() } : {}) };
   });
 }
 
@@ -80,7 +83,7 @@ export function categorize(rows: Omit<Transaction, 'category'>[], rules: Rule[])
   return rows.map((row) => {
     const description = row.description.toLocaleUpperCase('en');
     const rule = rules.find((item) => description.includes(item.keyword.toLocaleUpperCase('en')));
-    return { ...row, category: rule?.category ?? null };
+    return { ...row, category: rule?.category ?? null, ...(rule?.recurringKey ? { recurringKey: rule.recurringKey } : {}) };
   });
 }
 
@@ -128,7 +131,8 @@ function findRecurringCandidates(transactions: Transaction[], month: string): Re
   const seenCharges = new Set<string>();
   for (const item of transactions) {
     if (item.amountCents >= 0n || item.date.slice(0, 7) > month || !item.description.trim()) continue;
-    const normalized = item.description.trim().replace(/\s+/g, ' ').toLocaleUpperCase('en');
+    const groupingLabel = item.recurringKey ?? item.description;
+    const normalized = groupingLabel.trim().replace(/\s+/g, ' ').toLocaleUpperCase('en');
     const identity = [normalized, item.date, item.amountCents.toString()].join('|');
     if (seenCharges.has(identity)) continue;
     seenCharges.add(identity);
@@ -150,7 +154,7 @@ function findRecurringCandidates(transactions: Transaction[], month: string): Re
       const amounts = charges.map((item) => -item.amountCents).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
       const median = amounts[1];
       if (median === undefined || amounts[2]! - amounts[0]! > median / 10n) continue;
-      candidates.set(normalized, { description: latest.description.trim(), category: latest.category, charges });
+      candidates.set(normalized, { description: (latest.recurringKey ?? latest.description).trim(), category: latest.category, charges });
     }
   }
   return [...candidates.values()].sort((a, b) => a.description.localeCompare(b.description));

@@ -74,3 +74,22 @@ Add a useful, explainable monthly review signal for likely recurring expense cha
 ### Model and effort
 
 Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.
+
+
+## 2026-12-03 -- User-defined recurring merchant aliases
+
+### Prompt summary
+
+Reduce false negatives when a recurring transaction's bank description contains a changing reference suffix, while keeping merchant grouping user-controlled and explainable.
+
+### Capabilities and outcome
+
+- Extended the existing JSON rule parser with an optional `recurringKey`; a rule's category is never used as a recurrence alias.
+- Added regression coverage using three synthetic monthly statement descriptions with different reference IDs and the same explicit alias. Without the alias, those rows do not get grouped.
+- Updated the example data, README, spec, architecture notes, contributor guardrails, lifecycle, and model/effort evidence.
+- Local verification: 17 tests, lint, typecheck, build, sample report generation, and npm audit (0 vulnerabilities) passed.
+- Next: package and release v1.2.0 after the clean release workflow passes.
+
+### Model and effort
+
+Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.

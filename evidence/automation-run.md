@@ -28,4 +28,4 @@ The workflow ran on a push to main and also has a monthly schedule and manual di
 - Main checks for commit `81da39c2462e326f2a528b7793b18c4ff78979db` passed: https://github.com/MonishM2005/statement-sorter/actions/runs/47104861829
 - Tag release workflow passed and published v1.3.0: https://github.com/MonishM2005/statement-sorter/actions/runs/47105047433
 - Public release asset and its GitHub-reported SHA-256 digest were visible on the release page: https://github.com/MonishM2005/statement-sorter/releases/tag/v1.3.0
-- Local deterministic checks included 19 tests, lint, typecheck, build, synthetic report generation, and npm audit (0 vulnerabilities); the locally packed CLI was installed and smoke-tested in a clean Windows temp directory.
+- Local deterministic checks included 19 tests, lint, typecheck, build, synthetic report generation, and npm audit (0 vulnerabilities). The public asset was downloaded, its SHA-256 matched the GitHub release digest, and the installed CLI generated the expected November synthetic report in a clean Windows temp directory.

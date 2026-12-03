@@ -40,4 +40,4 @@
 - Main checks: https://github.com/MonishM2005/statement-sorter/actions/runs/47104861829 (success)
 - Release workflow: https://github.com/MonishM2005/statement-sorter/actions/runs/47105047433 (success)
 - Asset: `statement-sorter-1.3.0.tgz` (8.09 KB; GitHub SHA-256 `60d80233989cf142fd827df583561643b61205e17100ad2dfb4158b9c35c7fc2`)
-- Verification: clean npm install, 19 tests, lint, typecheck, build, synthetic CLI report, zero audit vulnerabilities, and isolated Windows package-install smoke test passed. The smoke test used the local packed artifact; public release page and asset digest were verified. (The published asset itself was not separately downloaded in this run.)
+- Verification: clean npm install, 19 tests, lint, typecheck, build, synthetic CLI report, and zero audit vulnerabilities passed. Downloaded the actual public asset, verified its SHA-256 against GitHub's displayed digest, installed it in an isolated Windows temp directory with npm, and ran the CLI against the synthetic bank-style CSV. The November output contained the expected 9 transactions and `Streaming service` recurring candidate.

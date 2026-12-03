@@ -11,7 +11,7 @@ The contest brief says the lifecycle starts at Understand and ends at Automate. 
 | Review | Run lint/typecheck, inspect generated output, and fix issues found by evidence. | eslint.config.js; npm test/lint/typecheck results in evidence/log.md; sample report run | Done for this iteration |
 | Document | Explain Windows setup, privacy, rule editing, options, and project decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
 | Release | Produce a clean install path and a runnable tagged release or other accepted submission artifact. | GitHub repo and README | Pending participant Node setup and release preparation |
-| Automate | Run the scheduled synthetic report workflow and retain its artifact. | .github/workflows/monthly-report.yml | Workflow authored; hosted run pending |
+| Automate | Run the scheduled synthetic report workflow and retain its artifact. | .github/workflows/monthly-report.yml | Hosted run passed on a7c0ae2; artifact recorded in evidence/automation-run.md |
 
 ## Mapping rule
 These working labels do not claim to be the official eight workshop stages. Keep the deliverables, then map them to the exact workshop wording when it is available.

@@ -2,10 +2,13 @@
   "name": "statement-sorter",
   "version": "1.0.0",
   "private": true,
+  "files": ["dist", "rules.json", "README.md"],
+  "bin": { "statement-sorter": "dist/cli.js" },
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
     "test": "vitest run",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"

@@ -13,9 +13,10 @@ Install Node.js 22 or newer, then open a new PowerShell window:
     npm test
     npm run lint
     npm run typecheck
+    npm run build
     npm start -- data/sample-statement.csv
 
-The report is written under reports. Pass --month YYYY-MM to select one month, --rules PATH to select a rule file, or --out PATH to choose the report destination. Invalid flags and missing option values produce clear errors. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are INR and signed: negative means debit and positive means credit. Standard and Indian comma grouping are accepted. Quoted commas in descriptions are supported.
+A compiled CLI is written to dist/cli.js. The GitHub Actions workflow builds a .tgz package artifact; on Windows, download it and install it with npm install --global .\\statement-sorter-1.0.0.tgz, then run statement-sorter <statement.csv>. The report is written under reports. Pass --month YYYY-MM to select one month, --rules PATH to select a rule file, or --out PATH to choose the report destination. Invalid flags and missing option values produce clear errors. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are INR and signed: negative means debit and positive means credit. Standard and Indian comma grouping are accepted. Quoted commas in descriptions are supported.
 
 The generated report formats INR totals using Indian digit grouping. Edit rules.json to change categories. Rules are checked in order, case-insensitively; the first keyword match wins. Duplicate identity uses date, normalized description, and amount. Reports retain every transaction.
 

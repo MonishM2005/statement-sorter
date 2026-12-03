@@ -1,5 +1,7 @@
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
+#!/usr/bin/env node
+import { access, readFile, mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { categorize, parseRulesJson, parseStatement, renderMarkdown, summarize } from './core.js';
 import { parseArgs, usage } from './cli-args.js';
 
@@ -8,6 +10,17 @@ async function readText(path: string, label: string): Promise<string> {
     return await readFile(resolve(path), 'utf8');
   } catch (error) {
     throw new Error('Could not read ' + label + ' "' + path + '": ' + (error instanceof Error ? error.message : String(error)), { cause: error });
+  }
+}
+
+async function resolveRulesPath(path: string): Promise<string> {
+  if (path !== 'rules.json') return resolve(path);
+  const localRules = resolve(path);
+  try {
+    await access(localRules);
+    return localRules;
+  } catch {
+    return resolve(dirname(fileURLToPath(import.meta.url)), '..', 'rules.json');
   }
 }
 
@@ -20,7 +33,7 @@ async function main(): Promise<void> {
 
   const [csv, rulesText] = await Promise.all([
     readText(options.input, 'statement CSV'),
-    readText(options.rules, 'rules file'),
+    readText(await resolveRulesPath(options.rules), 'rules file'),
   ]);
   const transactions = categorize(parseStatement(csv), parseRulesJson(rulesText));
   const months = options.month ? [options.month] : [...new Set(transactions.map((item) => item.date.slice(0, 7)))].sort();

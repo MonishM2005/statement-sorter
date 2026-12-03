@@ -25,3 +25,8 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Added tests for a refund assigned to the same expense category, total debits/credits/net, and empty-month reports.
 - Local tests, lint, typecheck, build, sample CLI, and zero-vulnerability audit passed.
 - Model: GPT-6 (Codex, system-reported); reasoning effort was not exposed.
+
+## 2026-12-03 — CSV header validation
+- Required CSV headers are now rejected when repeated; unrelated extra columns remain accepted.
+- Added regression coverage for a duplicated amount header.
+- Model: GPT-6 (Codex, system-reported); reasoning effort not exposed.

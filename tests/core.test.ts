@@ -11,6 +11,7 @@ describe('statement sorter', () => {
 
   it('rejects missing headers, invalid dates, and invalid amounts', () => {
     expect(() => parseStatement('date,amount\n2026-11-01,-1')).toThrow('include date, description, and amount');
+    expect(() => parseStatement('date,description,amount,amount\n2026-11-01,SHOP,-1,-2')).toThrow('duplicate amount headers');
     expect(() => parseStatement('date,description,amount\n2026-02-30,SHOP,-1')).toThrow('real YYYY-MM-DD');
     expect(() => parseStatement('date,description,amount\n2026-11-01,SHOP,1.234')).toThrow('at most two');
     expect(() => parseStatement('date,description,amount\n2026-11-01,SHOP,' + '9'.repeat(400))).toThrow('supported range');

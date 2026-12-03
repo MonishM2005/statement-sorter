@@ -22,7 +22,10 @@ export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
   }
   if (rows.length === 0) throw new Error('CSV is empty; expected a header row.');
   const headers = (rows[0] ?? []).map((header) => header.trim().toLowerCase());
-  const indexes = ['date', 'description', 'amount'].map((name) => headers.indexOf(name));
+  const requiredHeaders = ['date', 'description', 'amount'];
+  const duplicate = requiredHeaders.find((name) => headers.filter((header) => header === name).length > 1);
+  if (duplicate) throw new Error('CSV must not contain duplicate ' + duplicate + ' headers.');
+  const indexes = requiredHeaders.map((name) => headers.indexOf(name));
   if (indexes.some((index) => index < 0)) throw new Error('CSV must include date, description, and amount headers.');
   return rows.slice(1).map((row, i) => {
     const date = (row[indexes[0] as number] ?? '').trim();

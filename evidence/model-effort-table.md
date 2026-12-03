@@ -10,5 +10,7 @@ Record only settings actually visible in Codex and preserve exact lifecycle name
 
 | 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Made refunds and outgoing expenses visible as separate figures without hiding net cash movement | Added per-category debit, credit, and net totals; mixed-sign and zero-month tests pass |
 
+| 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed in task context | Avoid silent ambiguity before calculating expense totals | Reject duplicate required CSV headers and add regression coverage |
+
 ## Workshop stage names
 Add the exact eight names and model guidance from the workshop here. Do not guess.

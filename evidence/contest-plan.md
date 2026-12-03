@@ -3,7 +3,8 @@
 - Working window supplied by participant: 2026-12-03 20:00 IST through 2026-12-31 23:59 IST.
 - Official submission cutoff: verify on the participant dashboard; the public contest page was not readable during this session.
 - Required: public GitHub repo, commit history, AGENTS.md, Codex Evidence Pack, and a live URL or runnable release.
-- Project: statement-sorter CLI with synthetic demo data.
+- Project: statement-sorter CLI for user-defined tax/expense review, with synthetic demo data.
+- Runnable release target: versioned GitHub Release v1.0.0 with the installable CLI tarball.
 - Final checks: document all eight stages with real evidence; clean install; tests, lint, and typecheck pass; sample report generated; public repo contains no real financial data; runnable release instructions documented.
 - Weekly plan:
   - Dec 3-7: Understand the annoyance, confirm user needs, define boundaries and acceptance criteria.

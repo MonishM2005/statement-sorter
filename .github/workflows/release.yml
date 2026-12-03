@@ -1,0 +1,37 @@
+name: Publish CLI release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - name: Verify tag matches package version
+        run: |
+          expected_tag="v$(node -p 'require("./package.json").version')"
+          test "$GITHUB_REF_NAME" = "$expected_tag"
+      - run: npm test
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Pack CLI
+        run: |
+          mkdir -p release
+          npm pack --pack-destination release
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" release/*.tgz --generate-notes --verify-tag --title "Statement Sorter $GITHUB_REF_NAME"

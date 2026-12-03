@@ -1,6 +1,6 @@
 # Contest rubric evidence map
 
-The contest page details supplied by the participant list five scoring areas. This map ties each area to evidence we can produce; it is a work plan, not a score guarantee.
+The participant-supplied contest brief lists five scoring areas and weights. The public landing page does not publish that detailed rubric. This map ties the supplied rubric to evidence we can produce; it is a work plan, not a score guarantee.
 
 | Scoring area | Weight | Evidence to keep in this repo |
 | --- | ---: | --- |
@@ -15,6 +15,6 @@ The contest page details supplied by the participant list five scoring areas. Th
 - [x] AGENTS.md and evidence pack
 - [x] Eight chosen lifecycle stages documented with dated deliverables; map to canonical names if the workshop supplies them
 - [x] Test, lint, typecheck, and sample run recorded
-- [x] Runnable release or live URL (v1.1.0)
+- [x] Runnable release or live URL ([v1.3.0](https://github.com/MonishM2005/statement-sorter/releases/tag/v1.3.0)); public package digest matched and downloaded Windows asset passed install/CLI smoke test
 - [x] Privacy review: committed-path history contains only the synthetic statement CSV; a targeted Git-history scan found no common credential markers or 9-18 digit identifiers in CSV changes. Ignore rules now exclude other CSVs and package tarballs by default.
 - [ ] Submission completed before the official cutoff (participant action; exact cutoff is invite-specific)

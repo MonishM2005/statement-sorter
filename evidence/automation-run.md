@@ -15,3 +15,9 @@ The workflow ran on a push to main and also has a monthly schedule and manual di
 - Result: completed successfully
 - Run: https://github.com/MonishM2005/statement-sorter/actions/runs/47097480637
 - This run verified the exact-paise aggregation change. The recurring-candidate feature was committed on 1b2d726; its main checks passed at https://github.com/MonishM2005/statement-sorter/actions/runs/47099026427. The documentation and research update on 0784928 also passed at https://github.com/MonishM2005/statement-sorter/actions/runs/47099330687. The v1.1.0 release workflow passed at https://github.com/MonishM2005/statement-sorter/actions/runs/47099445540.
+
+
+## Version 1.2.0 automation
+
+- Main checks for commit e6d36019f8e855131995a86cbbcccb3262626c0b passed: https://github.com/MonishM2005/statement-sorter/actions/runs/47102015067
+- Tag release workflow passed and published v1.2.0: https://github.com/MonishM2005/statement-sorter/actions/runs/47102154228

@@ -88,7 +88,8 @@ Reduce false negatives when a recurring transaction's bank description contains 
 - Added regression coverage using three synthetic monthly statement descriptions with different reference IDs and the same explicit alias. Without the alias, those rows do not get grouped.
 - Updated the example data, README, spec, architecture notes, contributor guardrails, lifecycle, and model/effort evidence.
 - Local verification: 17 tests, lint, typecheck, build, sample report generation, and npm audit (0 vulnerabilities) passed.
-- Next: package and release v1.2.0 after the clean release workflow passes.
+- Clean release gate passed: 17 tests, lint, typecheck, build, sample reports, and audit (0 vulnerabilities). Main CI (https://github.com/MonishM2005/statement-sorter/actions/runs/47102015067) and release CI (https://github.com/MonishM2005/statement-sorter/actions/runs/47102154228) passed.
+- Published [v1.2.0](https://github.com/MonishM2005/statement-sorter/releases/tag/v1.2.0), downloaded the public tarball into a clean Windows temp directory, installed it, and verified the alias output. SHA-256: CB8D765FBA68AA5F3582038651855E339E1BAC12F5AD093CAD53FD695867AFEF.
 
 ### Model and effort
 

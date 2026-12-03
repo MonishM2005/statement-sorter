@@ -67,4 +67,4 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 ## 2026-12-03 -- Explicit recurrence aliases for changing references
 - Improved candidate grouping for statements that append changing payment references: merchant rules can now set an optional, specific `recurringKey`. The broad category is never used as a grouping key.
 - Added tests for alias parsing, changing reference IDs, report labeling, and invalid aliases; the synthetic sample now demonstrates three distinct reference suffixes.
-- Verification: 17 tests, lint, typecheck, build, synthetic reports, and npm audit (0 vulnerabilities) passed locally. v1.2.0 release is pending.
+- Verification: 17 tests, lint, typecheck, build, synthetic reports, and npm audit (0 vulnerabilities) passed locally. The v1.2.0 main and release workflows passed, and the public asset was downloaded and smoke-tested on Windows.

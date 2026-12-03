@@ -13,7 +13,7 @@ Record only model/effort settings visible in Codex. The task context identifies 
 | 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed | Avoid floating-point drift in rupee aggregation | Switched to exact integer paise; 14 tests passed and main CI was green. |
 | 2026-12-03 | Understand, Build, Test, Document, Automate | GPT-6 (Codex, system-reported) | Not exposed | Address the participant-selected recurring-charge review need with an explainable signal | Added conservative recurring-debit candidates, research/limitations, 16 tests, and released v1.1.0 with successful CI and Windows asset smoke test. |
 
-| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Support merchant references that vary across monthly statement rows without grouping broad categories | Added optional per-rule recurringKey, changing-reference regression coverage, and synthetic demo; 17 tests and local quality gates passed; v1.2.0 release pending. |
+| 2026-12-03 | Build, Test, Document | GPT-6 (Codex, system-reported) | Not exposed | Support merchant references that vary across monthly statement rows without grouping broad categories | Added optional per-rule recurringKey, changing-reference regression coverage, and synthetic demo; 17 tests and local quality gates passed; v1.2.0 CI/release passed and public asset smoke-tested on Windows. |
 
 ## Workshop guidance if later supplied
 

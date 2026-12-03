@@ -19,3 +19,14 @@
 - Main-branch checks: https://github.com/MonishM2005/statement-sorter/actions/runs/47099330687 (completed successfully)
 - Asset: `statement-sorter-1.1.0.tgz` (6,608 bytes; SHA-256 `D8515A5BA433BAD60BB09930859AD99B045322240EB58A202D3EC73A1FFD0B9E`)
 - Verification: downloaded the public release in Windows, installed it into a clean temporary directory, and ran it against the synthetic three-month statement. The November report showed the expected Subscriptions candidate and three charge dates.
+
+
+## Version 1.2.0 - explicit recurring merchant aliases
+
+- Tag: `v1.2.0`
+- Source commit: `e6d36019f8e855131995a86cbbcccb3262626c0b`
+- Published release: https://github.com/MonishM2005/statement-sorter/releases/tag/v1.2.0
+- Main checks: https://github.com/MonishM2005/statement-sorter/actions/runs/47102015067 (success)
+- Release workflow: https://github.com/MonishM2005/statement-sorter/actions/runs/47102154228 (success)
+- Asset: `statement-sorter-1.2.0.tgz` (6,848 bytes; SHA-256 `CB8D765FBA68AA5F3582038651855E339E1BAC12F5AD093CAD53FD695867AFEF`)
+- Verification: downloaded and installed the public asset into a clean Windows temporary directory, then ran it against the synthetic three-month statement. The November report grouped three changing reference suffixes under the explicit `Streaming service` alias.

@@ -11,7 +11,7 @@ The participant supplied the contest endpoints (Understand through Automate) and
 | 2026-12-03 | Test | Exercise parser, rules, refunds, summaries, duplicates, recurring candidates, CLI arguments, and error cases. | tests/; evidence/log.md; clean install | 16 tests pass on Node 26/npm 11 after recurring-candidate coverage |
 | 2026-12-03 | Review | Run lint/typecheck/audit, inspect generated output, and review privacy. | evidence/security-audit.md; synthetic report | 0 audit vulnerabilities; lint/typecheck passed; synthetic report reviewed |
 | 2026-12-03 | Document | Explain Windows setup, privacy, rules, usage, and decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
-| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Main checks and release workflows passed for v1.1.0; recurrence-alias improvement is built and locally verified, with v1.2.0 release pending |
+| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Main checks and release workflows passed for v1.1.0; v1.2.0 main and release workflows passed; published asset was downloaded and smoke-tested on Windows |
 
 ## Mapping rule
 

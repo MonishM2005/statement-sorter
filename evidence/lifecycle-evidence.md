@@ -1,17 +1,18 @@
 # Lifecycle evidence map
 
-The contest brief says the lifecycle starts at Understand and ends at Automate. The intermediate labels below are working labels only; replace them with the workshop's exact names when available.
+The participant supplied the contest endpoints (Understand through Automate) and delegated the stage framework because no workshop list was available. The following eight labels are the project’s chosen map; they are not represented as official workshop wording. If the organizer later supplies canonical names, map the existing evidence to those names.
 
-| Working stage | Concrete deliverable | Evidence | Status |
-| --- | --- | --- | --- |
-| Understand | Capture the specific expense-summary annoyance, user constraints, and success measure. | evidence/spec.md; participant identified tax/expense summaries as the focus | In progress; sanitized examples and success measure pending |
-| Plan | Define inputs, outputs, privacy boundaries, edge cases, and the month plan. | evidence/spec.md; evidence/contest-plan.md | Done; exact workshop stage mapping pending |
-| Build | Implement CSV/rules parsing, categorization, duplicate detection, reports, and CLI options. | src/; rules.json; data/sample-statement.csv; transaction ledger | Current CLI scope built; user-defined categories do not determine tax treatment |
-| Test | Exercise parser, rules, summaries, duplicates, CLI arguments, and error cases. | tests/; session log; clean install | npm ci; 13 tests passed on Node 26/npm 11 |
-| Review | Run lint/typecheck, inspect generated output, review privacy, and fix issues found by evidence. | evidence/security-audit.md; local report inspection; npm audit | 0 vulnerabilities; lint/typecheck passed |
-| Document | Explain Windows setup, privacy, rule editing, options, and project decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
-| Release | Produce a clean install path and a runnable tagged release or other accepted submission artifact. | GitHub Release v1.0.0; evidence/release.md; README | Published release downloaded, installed, and smoke-tested on Windows |
-| Automate | Run the scheduled synthetic report workflow and retain its artifact. | .github/workflows/monthly-report.yml; evidence/automation-run.md | Hosted push workflow passed and retained package plus synthetic report artifacts |
+| Date | Chosen stage | Concrete deliverable | Evidence | Status |
+| --- | --- | --- | --- | --- |
+| 2026-12-03 | Understand | Capture the expense-summary problem, user constraints, and success measure. | evidence/spec.md; participant confirmed tax/expense summaries | In progress; sanitized examples and success measure pending |
+| 2026-12-03 | Plan | Define inputs, outputs, privacy boundaries, edge cases, and month plan. | evidence/spec.md; evidence/contest-plan.md | Defined for the current CLI scope |
+| 2026-12-03 | Design | Document architecture, data flow, module boundaries, privacy, and acceptance criteria. | evidence/design.md | Done; bank-specific mapping remains an open question |
+| 2026-12-03 | Build | Implement CSV/rules parsing, categorization, duplicate detection, monthly debit/credit/net summaries, and CLI options. | src/; rules.json; data/sample-statement.csv | Current CLI scope built; user-defined categories do not determine tax treatment |
+| 2026-12-03 | Test | Exercise parser, rules, refunds, summaries, duplicates, CLI arguments, and error cases. | tests/; evidence/log.md; clean install | 13 tests pass on Node 26/npm 11 |
+| 2026-12-03 | Review | Run lint/typecheck/audit, inspect generated output, and review privacy. | evidence/security-audit.md; synthetic report | 0 audit vulnerabilities; lint/typecheck passed |
+| 2026-12-03 | Document | Explain Windows setup, privacy, rules, usage, and decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
+| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Monthly workflow and public v1.0.0 release passed |
 
 ## Mapping rule
-These working labels do not claim to be the official eight workshop stages. Keep the deliverables, then map them to the exact workshop wording when it is available.
+
+This is the participant-authorized project map. Do not call these exact workshop labels unless workshop materials confirm them. Keep each stage tied to a dated artifact, actual Codex work, and a human-reviewed outcome.

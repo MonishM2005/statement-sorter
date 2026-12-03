@@ -17,7 +17,7 @@ A local CLI that categorizes bank and UPI statement CSVs, flags duplicates and u
 - Keep parsing, categorization, duplicate detection, and summaries easy to test.
 - Every new rule or feature needs a test.
 - Reject unknown CLI flags and test malformed or missing options.
-- Record observed lifecycle stage, model, reasoning effort, prompt summary, and outcome in evidence/. Do not guess workshop stage names or model settings.
+- Record lifecycle stage, model, reasoning effort, prompt summary, and outcome in evidence/. Use the participant-authorized stage map in evidence/lifecycle-evidence.md; do not present it as official workshop wording. Record model or effort as unavailable unless visible.
 - Commit after each logical step with a descriptive message.
 
 ## Known pitfalls

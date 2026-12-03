@@ -22,7 +22,7 @@ The generated report formats INR totals using Indian digit grouping and separate
 
 ## Contest evidence
 
-The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See evidence/, the [lifecycle evidence map](evidence/lifecycle-evidence.md), and the rubric evidence map. Add the exact stage names and settings from your workshop; this repository leaves unknown details unfilled.
+The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See [the chosen lifecycle map](evidence/lifecycle-evidence.md), [design record](evidence/design.md), [Codex capability log](evidence/capability-log.md), and rubric evidence map. The project map is clearly labeled as participant-authorized, not official workshop wording.
 
 The contest timeline is one month from the workshop day. Record the workshop date and submission deadline in evidence/contest-plan.md.
 

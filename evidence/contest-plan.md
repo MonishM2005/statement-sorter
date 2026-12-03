@@ -1,7 +1,7 @@
 # Contest plan
 
 - Working window supplied by participant: 2026-12-03 20:00 IST through 2026-12-31 23:59 IST.
-- Official submission cutoff: verify on the participant dashboard; the public contest page was not readable during this session.
+- Public page reviewed on 2026-12-03: the invite carries the session date/slot, and submissions stay open for a short window afterward; the page does not show the participant-specific cutoff or canonical eight lifecycle labels. Check the invite/dashboard for the exact cutoff. [Contest page](https://www.geeksforgeeks.org/build-with-codex).
 - Required: public GitHub repo, commit history, AGENTS.md, Codex Evidence Pack, and a live URL or runnable release.
 - Project: statement-sorter CLI for user-defined tax/expense review, with synthetic demo data.
 - Runnable release: [GitHub Release v1.0.0](https://github.com/MonishM2005/statement-sorter/releases/tag/v1.0.0), published with an installable CLI tarball and smoke-tested from the public download.
@@ -11,4 +11,4 @@
   - Dec 8-14: Implement CSV parsing, editable rules, categorization, duplicates, and monthly summaries.
   - Dec 15-21: Harden edge cases, improve tests and docs, review privacy and usability.
   - Dec 22-31: Finish automation, capture stage/model evidence, run release checks, publish a runnable release, and submit.
-- Lifecycle labels between Understand and Automate are provisional until the workshop materials are available.
+- Chosen lifecycle map: Understand, Plan, Design, Build, Test, Review, Document, Automate. These project labels are not claimed as official workshop wording; update the mapping if canonical names become available.

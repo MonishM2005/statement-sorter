@@ -35,3 +35,9 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Added a tag-triggered workflow with audit, tests, lint, typecheck, build, package, and GitHub Release publication. Its GITHUB_TOKEN is limited to contents:write for creating the release.
 - Published tag v1.0.0 with statement-sorter-1.0.0.tgz; release workflow succeeded.
 - Downloaded the public asset, installed it in a clean temporary Windows directory, and verified debit/credit/net totals, the transaction ledger, and duplicate reporting from synthetic input.
+
+## 2026-12-03 — Chosen eight-stage map and design record
+- The participant said lifecycle labels were unknown and delegated the choice. Selected Understand, Plan, Design, Build, Test, Review, Document, Automate as project labels, explicitly not official workshop wording.
+- Added evidence/design.md with architecture, local-only data flow, data decisions, and acceptance criteria.
+- Updated AGENTS.md and rubric/lifecycle evidence to use this map while preserving uncertainty about the workshop canonical list.
+- Model: GPT-6 (Codex, system-reported); reasoning effort was not visible.

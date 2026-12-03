@@ -12,5 +12,7 @@ Record only settings actually visible in Codex and preserve exact lifecycle name
 
 | 2026-12-03 | Build, Test, Review | GPT-6 (Codex, system-reported) | Not exposed in task context | Avoid silent ambiguity before calculating expense totals | Reject duplicate required CSV headers and add regression coverage |
 
+| 2026-12-03 | Release, Test, Document | GPT-6 (Codex, system-reported) | Not exposed in task context | Provide a durable one-click download and verify the same artifact users will install | Published v1.0.0 with GitHub Actions; downloaded and smoke-tested release tarball on Windows |
+
 ## Workshop stage names
 Add the exact eight names and model guidance from the workshop here. Do not guess.

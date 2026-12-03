@@ -10,7 +10,7 @@ The contest brief says the lifecycle starts at Understand and ends at Automate. 
 | Test | Exercise parser, rules, summaries, duplicates, CLI arguments, and error cases. | tests/; session log; clean install | npm ci; 13 tests passed on Node 26/npm 11 |
 | Review | Run lint/typecheck, inspect generated output, review privacy, and fix issues found by evidence. | evidence/security-audit.md; local report inspection; npm audit | 0 vulnerabilities; lint/typecheck passed |
 | Document | Explain Windows setup, privacy, rule editing, options, and project decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
-| Release | Produce a clean install path and a runnable tagged release or other accepted submission artifact. | npm package smoke install; hosted package artifact; README | Package smoke install passed; hosted artifact available |
+| Release | Produce a clean install path and a runnable tagged release or other accepted submission artifact. | GitHub Release v1.0.0; evidence/release.md; README | Published release downloaded, installed, and smoke-tested on Windows |
 | Automate | Run the scheduled synthetic report workflow and retain its artifact. | .github/workflows/monthly-report.yml; evidence/automation-run.md | Hosted push workflow passed and retained package plus synthetic report artifacts |
 
 ## Mapping rule

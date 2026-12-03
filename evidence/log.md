@@ -30,3 +30,8 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Required CSV headers are now rejected when repeated; unrelated extra columns remain accepted.
 - Added regression coverage for a duplicated amount header.
 - Model: GPT-6 (Codex, system-reported); reasoning effort not exposed.
+
+## 2026-12-03 — Versioned runnable release
+- Added a tag-triggered workflow with audit, tests, lint, typecheck, build, package, and GitHub Release publication. Its GITHUB_TOKEN is limited to contents:write for creating the release.
+- Published tag v1.0.0 with statement-sorter-1.0.0.tgz; release workflow succeeded.
+- Downloaded the public asset, installed it in a clean temporary Windows directory, and verified debit/credit/net totals, the transaction ledger, and duplicate reporting from synthetic input.

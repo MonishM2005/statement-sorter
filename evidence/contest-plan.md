@@ -4,7 +4,7 @@
 - Official submission cutoff: verify on the participant dashboard; the public contest page was not readable during this session.
 - Required: public GitHub repo, commit history, AGENTS.md, Codex Evidence Pack, and a live URL or runnable release.
 - Project: statement-sorter CLI for user-defined tax/expense review, with synthetic demo data.
-- Runnable release target: versioned GitHub Release v1.0.0 with the installable CLI tarball.
+- Runnable release: [GitHub Release v1.0.0](https://github.com/MonishM2005/statement-sorter/releases/tag/v1.0.0), published with an installable CLI tarball and smoke-tested from the public download.
 - Final checks: document all eight stages with real evidence; clean install; tests, lint, and typecheck pass; sample report generated; public repo contains no real financial data; runnable release instructions documented.
 - Weekly plan:
   - Dec 3-7: Understand the annoyance, confirm user needs, define boundaries and acceptance criteria.

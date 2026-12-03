@@ -1,6 +1,6 @@
 # statement-sorter
 
-Sorting bank and UPI statements into categories every month is tedious and error-prone. This local Node.js and TypeScript CLI applies editable merchant rules, flags duplicates and uncategorized rows, and writes a Markdown summary with a transaction-level ledger for review.
+Sorting bank and UPI statements into categories every month is tedious and error-prone. This local Node.js and TypeScript CLI applies editable merchant rules, flags duplicates, uncategorized rows, and possible recurring monthly debits when enough history is available, and writes a Markdown summary with a transaction-level ledger for review.
 
 The repository uses synthetic transactions only. The tool runs locally and does not upload statement data.
 
@@ -16,9 +16,9 @@ Install Node.js 22.12+, 24, or 26+, then open a new PowerShell window:
     npm run build
     npm start -- data/sample-statement.csv
 
-A compiled CLI is written to dist/cli.js. The [latest GitHub Release](https://github.com/MonishM2005/statement-sorter/releases/latest) includes a Windows-installable .tgz package. Download it, then run `npm install --global .\statement-sorter-1.0.0.tgz` and `statement-sorter <statement.csv>`. Tags beginning with `v` trigger a security audit, tests, build, and release-package upload. The report is written under reports. Pass --month YYYY-MM to select one month, --rules PATH to select a rule file, or --out PATH to choose the report destination. Invalid flags and missing option values produce clear errors. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are INR and signed: negative means debit and positive means credit. Standard and Indian comma grouping are accepted. Quoted commas in descriptions are supported.
+A compiled CLI is written to dist/cli.js. The [latest GitHub Release](https://github.com/MonishM2005/statement-sorter/releases/latest) includes a Windows-installable .tgz package. Download the `.tgz` asset, then run `npm install --global .\statement-sorter-1.1.0.tgz` and `statement-sorter <statement.csv>`. Tags beginning with `v` trigger a security audit, tests, build, and release-package upload. The report is written under reports. Pass --month YYYY-MM to select one month, --rules PATH to select a rule file, or --out PATH to choose the report destination. Invalid flags and missing option values produce clear errors. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are INR and signed: negative means debit and positive means credit. Standard and Indian comma grouping are accepted. Quoted commas in descriptions are supported.
 
-The generated report formats INR totals using Indian digit grouping and separates category debits, credits, and net totals. Categories are your own expense labels; the report does not determine tax treatment or calculate tax liability. Edit rules.json to change categories. Rules are checked in order, case-insensitively; the first keyword match wins. Duplicate identity uses date, normalized description, and amount. Reports retain every transaction.
+The generated report formats INR totals using Indian digit grouping and separates category debits, credits, and net totals. With at least three months in the CSV, it also flags possible recurring monthly debits using matching normalized descriptions, 25-to-35-day gaps, and amounts within 10% of the median. These are review candidates, not confirmed subscriptions; a single-month CSV cannot show recurrence. Categories are your own expense labels; the report does not determine tax treatment or calculate tax liability. Edit rules.json to change categories. Rules are checked in order, case-insensitively; the first keyword match wins. Duplicate identity uses date, normalized description, and amount. Reports retain every transaction.
 
 ## Contest evidence
 

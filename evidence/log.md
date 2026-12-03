@@ -3,7 +3,7 @@
 Record actual model and reasoning effort from the Codex UI for each session; do not infer settings that were not visible.
 
 ## 2026-12-03 — Foundation, implementation, verification, and CLI hardening
-- Stage(s): Working labels are Understand, Plan, Build, Test, Review, Document, Release, Automate; exact contest mapping pending workshop materials.
+- Stage(s): Working labels are Understand, Plan, Build, Test, Review, Document, Automate; exact contest mapping pending workshop materials.
 - Model / reasoning effort: GPT-6 (Codex, system-reported) / not exposed in this task.
 - Why this setting: The environment supplied the model; no reasoning-effort choice was visible.
 - Prompt summary: Restart statement-sorter in the SSH clone for the contest, build a usable CLI with synthetic data, document the rubric, and verify it.
@@ -41,3 +41,11 @@ Record actual model and reasoning effort from the Codex UI for each session; do 
 - Added evidence/design.md with architecture, local-only data flow, data decisions, and acceptance criteria.
 - Updated AGENTS.md and rubric/lifecycle evidence to use this map while preserving uncertainty about the workshop canonical list.
 - Model: GPT-6 (Codex, system-reported); reasoning effort was not visible.
+
+
+## 2026-12-03 -- Monthly recurring-debit review candidates
+- Participant chose monthly review improvements, then selected recurring expense and subscription flags.
+- Implemented a deterministic candidate heuristic: three negative transactions with the same normalized description, 25-to-35-day gaps, and amounts within 10% of the median; only rows on or before the selected report month count.
+- Added two regression tests for positive detection, historical cutoff, variable amounts, and credits; added a synthetic three-month example and a Subscriptions rule.
+- Local verification: 16 tests, lint, typecheck, build, three synthetic monthly reports, and npm audit (0 vulnerabilities) passed. The November report shows the streaming-service candidate with its three dates and amounts.
+- Model: GPT-6 (Codex, system-reported); reasoning effort not exposed.

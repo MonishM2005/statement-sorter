@@ -2,7 +2,7 @@
 
 ## Confirmed problem focus
 
-The participant selected tax/expense summaries as the problem area. The exact monthly annoyance, a sanitized example description, and the preferred final output format (monthly review, annual totals, or tax-preparer export) have not yet been supplied. Keep those details open rather than inventing them.
+The participant selected tax/expense summaries as the problem area, then chose monthly review improvements with recurring expense/subscription flags as the next feature. Exact bank-specific export headers and sanitized real-world examples remain unavailable; use synthetic examples and keep adaptation open.
 
 ## Inputs
 
@@ -10,11 +10,17 @@ CSV with date, description, and amount columns; ordered JSON keyword/category ru
 
 ## Outputs
 
-A monthly Markdown report with category debit, credit, and net totals; a transaction-level review ledger; transaction count; uncategorized rows; and duplicate groups. Category names are user-defined and do not determine tax treatment.
+A monthly Markdown report with category debit, credit, and net totals; a transaction-level review ledger; transaction count; uncategorized rows; duplicate groups; and possible recurring monthly debit candidates when sufficient history exists. Category names are user-defined and do not determine tax treatment.
 
 ## Privacy and scope
 
 Processing runs locally. The public repository and CI use synthetic statement data only. The tool does not upload statement data or provide tax classifications, deduction eligibility, or tax calculations.
+
+## Recurring pattern review
+
+- Use only negative amounts, and only statement rows dated on or before the selected report month.
+- Require three monthly charges with the same trimmed, whitespace-collapsed, case-insensitive description, 25-to-35-day gaps, and amounts within 10% of the median.
+- Treat the result as a manual-review signal, not proof of a subscription or tax treatment. A single-month statement has insufficient history.
 
 ## Edge cases
 

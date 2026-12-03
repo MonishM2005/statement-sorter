@@ -4,5 +4,6 @@
   { "keyword": "IRCTC", "category": "Travel" },
   { "keyword": "UBER", "category": "Transport" },
   { "keyword": "AMAZON", "category": "Shopping" },
-  { "keyword": "SALARY", "category": "Income" }
+  { "keyword": "SALARY", "category": "Income" },
+  { "keyword": "STREAMING", "category": "Subscriptions" }
 ]

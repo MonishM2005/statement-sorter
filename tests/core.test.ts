@@ -56,6 +56,35 @@ describe('statement sorter', () => {
     expect(summary.uncategorized).toHaveLength(1);
   });
 
+  it('flags only a conservative recurring debit pattern after three monthly charges', () => {
+    const rows = categorize(parseStatement([
+      'date,description,amount',
+      '2026-09-15,Netflix subscription,-649.00',
+      '2026-10-15,  NETFLIX   SUBSCRIPTION  ,-649.00',
+      '2026-11-15,Netflix subscription,-649.00',
+      '2026-11-20,one-time purchase,-1200',
+    ].join('\n')), [{ keyword: 'NETFLIX', category: 'Subscriptions' }]);
+    const summary = summarize(rows, '2026-11');
+    expect(summary.recurringCandidates).toHaveLength(1);
+    expect(summary.recurringCandidates[0]?.charges).toHaveLength(3);
+    expect(renderMarkdown(summary)).toContain('Possible recurring monthly debits');
+    expect(renderMarkdown(summary)).toContain('2026-09-15: -649.00; 2026-10-15: -649.00; 2026-11-15: -649.00');
+    expect(summarize(rows, '2026-10').recurringCandidates).toHaveLength(0);
+  });
+
+  it('does not label variable amounts or credits as recurring debits', () => {
+    const rows = categorize(parseStatement([
+      'date,description,amount',
+      '2026-09-15,UTILITY BILL,-1000',
+      '2026-10-15,UTILITY BILL,-1400',
+      '2026-11-15,UTILITY BILL,-1100',
+      '2026-09-15,SALARY,100000',
+      '2026-10-15,SALARY,100000',
+      '2026-11-15,SALARY,100000',
+    ].join('\n')), []);
+    expect(summarize(rows, '2026-11').recurringCandidates).toHaveLength(0);
+  });
+
   it('aggregates large amounts exactly without floating point rounding', () => {
     const rows = categorize(parseStatement([
       'date,description,amount',

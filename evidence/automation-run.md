@@ -9,3 +9,9 @@
 - Report input: data/sample-statement.csv (synthetic only)
 
 The workflow ran on a push to main and also has a monthly schedule and manual dispatch. The artifact proves the CLI generated and uploaded a report; it does not prove behavior on real financial statements.
+## Latest main-branch verification
+
+- Commit: ca665a070f8240daec41de5e0d7d3cd6a16a2626
+- Result: completed successfully
+- Run: https://github.com/MonishM2005/statement-sorter/actions/runs/47097480637
+- This run verified the exact-paise aggregation change. The recurring-candidate feature is newer and still needs its own hosted run.

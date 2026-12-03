@@ -50,3 +50,26 @@ Prevent rounding drift in large INR transaction summaries while preserving the e
 ### Model and effort
 
 Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.
+
+
+## 2026-12-03 -- Monthly recurring-debit review candidates
+
+### Participant input
+
+The participant selected monthly review improvements, then chose recurring expense and subscription flags. A more specific personal annoyance and success measure were requested and are pending; no private statement data was requested.
+
+### Prompt summary
+
+Add a useful, explainable monthly review signal for likely recurring expense charges while keeping the tool local, deterministic, and explicit about uncertainty.
+
+### Codex capabilities and outcome
+
+- Inspected the existing parser, report generation, rules, tests, and sample workflow before changing the design.
+- Implemented a conservative historical pattern detector and report section; added positive and negative regression coverage and a synthetic three-month example.
+- Updated the spec, design heuristic, Windows README, lifecycle evidence, model log, and contributor instructions.
+- Local clean-install gate: 16 tests, lint, typecheck, build, sample CLI, and npm audit (0 vulnerabilities) passed.
+- Packed v1.1.0 and installed it in a fresh Windows temporary directory; its CLI produced the expected candidate and dates. SHA-256: D7463C6761B201A714C21B27988AA8FF0EB6A186820137F47ABFB289A6C2FF19. Hosted release verification is pending.
+
+### Model and effort
+
+Model: GPT-6 (Codex, system-reported). Reasoning-effort setting was not exposed in the task context.

@@ -7,11 +7,11 @@ The participant supplied the contest endpoints (Understand through Automate) and
 | 2026-12-03 | Understand | Capture the expense-summary problem, user constraints, and success measure. | evidence/spec.md; participant confirmed tax/expense summaries | In progress; sanitized examples and success measure pending |
 | 2026-12-03 | Plan | Define inputs, outputs, privacy boundaries, edge cases, and month plan. | evidence/spec.md; evidence/contest-plan.md | Defined for the current CLI scope |
 | 2026-12-03 | Design | Document architecture, data flow, module boundaries, privacy, and acceptance criteria. | evidence/design.md | Done; bank-specific mapping remains an open question |
-| 2026-12-03 | Build | Implement CSV/rules parsing, categorization, duplicate detection, monthly debit/credit/net summaries, and CLI options. | src/; rules.json; data/sample-statement.csv | Current CLI scope built; user-defined categories do not determine tax treatment |
-| 2026-12-03 | Test | Exercise parser, rules, refunds, summaries, duplicates, CLI arguments, and error cases. | tests/; evidence/log.md; clean install | 13 tests pass on Node 26/npm 11 |
-| 2026-12-03 | Review | Run lint/typecheck/audit, inspect generated output, and review privacy. | evidence/security-audit.md; synthetic report | 0 audit vulnerabilities; lint/typecheck passed |
+| 2026-12-03 | Build | Implement CSV/rules parsing, categorization, duplicate detection, monthly debit/credit/net summaries, recurring-debit candidates, and CLI options. | src/; rules.json; data/sample-statement.csv | Current CLI scope built; user-defined categories do not determine tax treatment |
+| 2026-12-03 | Test | Exercise parser, rules, refunds, summaries, duplicates, recurring candidates, CLI arguments, and error cases. | tests/; evidence/log.md; clean install | 16 tests pass on Node 26/npm 11 after recurring-candidate coverage |
+| 2026-12-03 | Review | Run lint/typecheck/audit, inspect generated output, and review privacy. | evidence/security-audit.md; synthetic report | 0 audit vulnerabilities; lint/typecheck passed; synthetic report reviewed |
 | 2026-12-03 | Document | Explain Windows setup, privacy, rules, usage, and decisions. | README.md; AGENTS.md; evidence/ | Done for current scope |
-| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Monthly workflow and public v1.0.0 release passed |
+| 2026-12-03 | Automate | Run scheduled synthetic reports and publish audited runnable releases. | .github/workflows/monthly-report.yml; .github/workflows/release.yml; evidence/automation-run.md; evidence/release.md | Monthly workflow passed for commit ca665a0; public v1.0.0 release remains available; new feature CI/release pending |
 
 ## Mapping rule
 

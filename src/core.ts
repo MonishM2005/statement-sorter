@@ -2,6 +2,7 @@ import { parse } from 'csv-parse/sync';
 
 export interface Rule { keyword: string; category: string }
 export interface Transaction { date: string; description: string; amountCents: bigint; category: string | null }
+export interface RecurringCandidate { description: string; category: string | null; charges: Transaction[] }
 export interface Summary {
   month: string;
   transactions: Transaction[];
@@ -11,6 +12,7 @@ export interface Summary {
   totalCents: bigint;
   uncategorized: Transaction[];
   duplicateGroups: Transaction[][];
+  recurringCandidates: RecurringCandidate[];
 }
 
 export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
@@ -117,7 +119,41 @@ export function summarize(transactions: Transaction[], month: string): Summary {
     totalDebitCents, totalCreditCents, totalCents,
     uncategorized: selected.filter((item) => item.category === null),
     duplicateGroups: [...groups.values()].filter((group) => group.length > 1),
+    recurringCandidates: findRecurringCandidates(transactions, month),
   };
+}
+
+function findRecurringCandidates(transactions: Transaction[], month: string): RecurringCandidate[] {
+  const byDescription = new Map<string, Transaction[]>();
+  const seenCharges = new Set<string>();
+  for (const item of transactions) {
+    if (item.amountCents >= 0n || item.date.slice(0, 7) > month || !item.description.trim()) continue;
+    const normalized = item.description.trim().replace(/\s+/g, ' ').toLocaleUpperCase('en');
+    const identity = [normalized, item.date, item.amountCents.toString()].join('|');
+    if (seenCharges.has(identity)) continue;
+    seenCharges.add(identity);
+    byDescription.set(normalized, [...(byDescription.get(normalized) ?? []), item]);
+  }
+
+  const candidates = new Map<string, RecurringCandidate>();
+  for (const [normalized, entries] of byDescription) {
+    const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
+    for (let index = 2; index < sorted.length; index += 1) {
+      const charges = sorted.slice(index - 2, index + 1);
+      const latest = charges[2];
+      if (!latest || latest.date.slice(0, 7) !== month) continue;
+      const gaps = [
+        (Date.parse(charges[1]!.date + 'T00:00:00Z') - Date.parse(charges[0]!.date + 'T00:00:00Z')) / 86_400_000,
+        (Date.parse(charges[2]!.date + 'T00:00:00Z') - Date.parse(charges[1]!.date + 'T00:00:00Z')) / 86_400_000,
+      ];
+      if (gaps.some((days) => days < 25 || days > 35)) continue;
+      const amounts = charges.map((item) => -item.amountCents).sort((a, b) => a < b ? -1 : a > b ? 1 : 0);
+      const median = amounts[1];
+      if (median === undefined || amounts[2]! - amounts[0]! > median / 10n) continue;
+      candidates.set(normalized, { description: latest.description.trim(), category: latest.category, charges });
+    }
+  }
+  return [...candidates.values()].sort((a, b) => a.description.localeCompare(b.description));
 }
 
 function markdownCell(value: string): string {
@@ -146,8 +182,18 @@ export function renderMarkdown(summary: Summary): string {
     '## Transaction ledger', '',
     '| Date | Description | Category | Signed amount (INR) |', '| --- | --- | --- | ---: |',
     ...summary.transactions.map((item) => '| ' + item.date + ' | ' + markdownCell(item.description || '(missing description)') + ' | ' + markdownCell(item.category ?? 'Uncategorized') + ' | ' + formatCents(item.amountCents) + ' |'), '',
-    '## Uncategorized transactions', '',
+    '## Possible recurring monthly debits', '',
+    'Candidates require three debits with the same normalized description, 25 to 35 days apart, and amounts within 10% of the median. Review manually; this is a pattern flag, not a confirmed subscription or tax classification.', '',
   ];
+  if (summary.recurringCandidates.length === 0) lines.push('No candidates found. Detection needs at least three months of matching statement history.');
+  else {
+    lines.push('| Description | Category | Last three charges |', '| --- | --- | --- |');
+    for (const candidate of summary.recurringCandidates) {
+      const charges = candidate.charges.map((item) => item.date + ': ' + formatCents(item.amountCents)).join('; ');
+      lines.push('| ' + markdownCell(candidate.description) + ' | ' + markdownCell(candidate.category ?? 'Uncategorized') + ' | ' + charges + ' |');
+    }
+  }
+  lines.push('', '## Uncategorized transactions', '');
   if (summary.uncategorized.length === 0) lines.push('None.');
   else {
     lines.push('| Date | Description | Amount |', '| --- | --- | ---: |');

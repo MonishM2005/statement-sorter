@@ -24,5 +24,6 @@ A local CLI that categorizes bank and UPI statement CSVs, flags duplicates and u
 - Negative amounts are debits and positive amounts are credits; retain the sign in summaries.
 - CSV descriptions may contain quoted commas or line breaks; use a CSV parser.
 - Amounts may use Western or Indian comma grouping, but malformed grouping must be rejected.
+- Recurring-debit flags are heuristic candidates only: same normalized description, three negative charges 25 to 35 days apart, and amounts within 10% of the median; use no future rows and never present them as confirmed subscriptions or tax advice.
 - Duplicate identity is normalized date + case-insensitive trimmed description + numeric amount.
 - All sample transactions and generated screenshots must remain synthetic.

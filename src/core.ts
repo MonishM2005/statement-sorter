@@ -1,0 +1,107 @@
+import { parse } from 'csv-parse/sync';
+
+export interface Rule { keyword: string; category: string }
+export interface Transaction { date: string; description: string; amount: number; category: string | null }
+export interface Summary {
+  month: string;
+  transactions: Transaction[];
+  categoryTotals: { category: string; count: number; amount: number }[];
+  total: number;
+  uncategorized: Transaction[];
+  duplicateGroups: Transaction[][];
+}
+
+export function parseStatement(csv: string): Omit<Transaction, 'category'>[] {
+  let rows: string[][];
+  try {
+    rows = parse(csv, { bom: true, skip_empty_lines: true }) as string[][];
+  } catch (error) {
+    throw new Error('Invalid CSV: ' + (error instanceof Error ? error.message : String(error)));
+  }
+  if (rows.length === 0) throw new Error('CSV is empty; expected a header row.');
+  const headers = (rows[0] ?? []).map((header) => header.trim().toLowerCase());
+  const indexes = ['date', 'description', 'amount'].map((name) => headers.indexOf(name));
+  if (indexes.some((index) => index < 0)) throw new Error('CSV must include date, description, and amount headers.');
+  return rows.slice(1).map((row, i) => {
+    const date = (row[indexes[0] as number] ?? '').trim();
+    const description = (row[indexes[1] as number] ?? '').trim();
+    const text = (row[indexes[2] as number] ?? '').trim();
+    const parsedDate = new Date(date + 'T00:00:00Z');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsedDate.valueOf()) || parsedDate.toISOString().slice(0, 10) !== date) {
+      throw new Error('Row ' + (i + 2) + ': date must be a real YYYY-MM-DD date.');
+    }
+    if (!/^[+-]?\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('Row ' + (i + 2) + ': amount must be numeric with at most two decimal places.');
+    return { date, description, amount: Number(text) };
+  });
+}
+
+export function validateRules(input: unknown): Rule[] {
+  if (!Array.isArray(input)) throw new Error('Rules must be a JSON array.');
+  return input.map((item: unknown, i: number) => {
+    if (typeof item !== 'object' || item === null) throw new Error('Rule ' + (i + 1) + ' must be an object.');
+    const value = item as Record<string, unknown>;
+    if (typeof value.keyword !== 'string' || !value.keyword.trim() || typeof value.category !== 'string' || !value.category.trim()) {
+      throw new Error('Rule ' + (i + 1) + ' needs non-empty keyword and category strings.');
+    }
+    return { keyword: value.keyword.trim(), category: value.category.trim() };
+  });
+}
+
+export function categorize(rows: Omit<Transaction, 'category'>[], rules: Rule[]): Transaction[] {
+  return rows.map((row) => {
+    const description = row.description.toLocaleUpperCase('en');
+    const rule = rules.find((item) => description.includes(item.keyword.toLocaleUpperCase('en')));
+    return { ...row, category: rule?.category ?? null };
+  });
+}
+
+export function summarize(transactions: Transaction[], month: string): Summary {
+  const selected = transactions.filter((item) => item.date.startsWith(month + '-'));
+  const totals = new Map<string, { count: number; cents: number }>();
+  for (const item of selected) {
+    const name = item.category ?? 'Uncategorized';
+    const current = totals.get(name) ?? { count: 0, cents: 0 };
+    current.count += 1;
+    current.cents += Math.round(item.amount * 100);
+    totals.set(name, current);
+  }
+  const categoryTotals = [...totals].map(([category, value]) => ({
+    category, count: value.count, amount: value.cents / 100,
+  })).sort((a, b) => a.category.localeCompare(b.category));
+  const groups = new Map<string, Transaction[]>();
+  for (const item of selected) {
+    const key = [item.date, item.description.trim().toLocaleLowerCase('en'), item.amount.toFixed(2)].join('|');
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  return {
+    month, transactions: selected, categoryTotals,
+    total: selected.reduce((sum, item) => sum + Math.round(item.amount * 100), 0) / 100,
+    uncategorized: selected.filter((item) => item.category === null),
+    duplicateGroups: [...groups.values()].filter((group) => group.length > 1),
+  };
+}
+
+export function renderMarkdown(summary: Summary): string {
+  const lines = [
+    '# Statement summary: ' + summary.month, '',
+    'Transactions: **' + summary.transactions.length + '**', '',
+    '## Totals by category', '',
+    '| Category | Count | Signed total |', '| --- | ---: | ---: |',
+    ...summary.categoryTotals.map((item) => '| ' + item.category.replaceAll('|', '\\|') + ' | ' + item.count + ' | ' + item.amount.toFixed(2) + ' |'),
+    '| **All categories** | **' + summary.transactions.length + '** | **' + summary.total.toFixed(2) + '** |', '',
+    '## Uncategorized transactions', '',
+  ];
+  if (summary.uncategorized.length === 0) lines.push('None.');
+  else {
+    lines.push('| Date | Description | Amount |', '| --- | --- | ---: |');
+    for (const item of summary.uncategorized) lines.push('| ' + item.date + ' | ' + (item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
+  }
+  lines.push('', '## Duplicate transactions', '');
+  if (summary.duplicateGroups.length === 0) lines.push('None.');
+  else for (const [index, group] of summary.duplicateGroups.entries()) {
+    lines.push('### Duplicate group ' + (index + 1), '', '| Date | Description | Amount |', '| --- | --- | ---: |');
+    for (const item of group) lines.push('| ' + item.date + ' | ' + (item.description || '(missing description)') + ' | ' + item.amount.toFixed(2) + ' |');
+    lines.push('');
+  }
+  return lines.join('\n').trimEnd() + '\n';
+}

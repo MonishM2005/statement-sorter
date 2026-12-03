@@ -1,15 +1,29 @@
 # statement-sorter
 
-Every month I export my bank statement and spend an hour sorting transactions into categories in a spreadsheet. statement-sorter does that in seconds.
+Sorting bank and UPI statements into categories every month is tedious and error-prone. This local Node.js and TypeScript CLI applies editable merchant rules, flags duplicates and uncategorized rows, and writes a Markdown summary.
 
-It reads a statement CSV, categorizes each transaction using an editable `rules.json` (for example, "SWIGGY" → Food, "IRCTC" → Travel), flags duplicate and uncategorized transactions, and writes a monthly Markdown summary with totals per category.
+The repository uses synthetic transactions only. The tool runs locally and does not upload statement data.
 
-- Rules you control: no black box, just a JSON file you can edit
-- Catches duplicates and unknown merchants instead of silently miscounting
-- Runs locally, so your data never leaves your machine
-- A GitHub Action generates the monthly report automatically
-- Demo data is fully synthetic
+## Quick start on Windows
 
-Built solo for GeeksforGeeks x OpenAI *Build with Codex*, covering all eight lifecycle stages. See `AGENTS.md` and `evidence/` for the Codex process, model choices, and reasoning-effort log.
+Install Node.js 22 or newer, then open a new PowerShell window:
 
-Manually sorting bank statements each month is tedious and error-prone. statement-sorter is a Node/TypeScript CLI that categorizes transactions with user-editable rules, flags duplicates and unknown merchants, and produces a monthly summary. A scheduled GitHub Action automates the report. Built with Codex across all lifecycle stages, with documented model and effort choices.
+    cd C:\Users\monis\statement-sorter
+    npm install
+    npm test
+    npm run typecheck
+    npm start -- data/sample-statement.csv
+
+The report is written under reports. CSV headers are date,description,amount; dates use YYYY-MM-DD. Amounts are signed: negative means debit and positive means credit. Quoted commas in descriptions are supported.
+
+Edit rules.json to change categories. Rules are checked in order, case-insensitively; the first keyword match wins. Duplicate identity uses date, normalized description, and amount. Reports retain every transaction.
+
+## Contest evidence
+
+The contest asks for work across eight lifecycle stages, from Understand through Automate, and a Codex Evidence Pack recording stages, models, and reasoning effort. See evidence/. Add the exact stage names and settings from your workshop; this repository leaves unknown details unfilled.
+
+The contest timeline is one month from the workshop day. Record the workshop date and submission deadline in evidence/contest-plan.md.
+
+## Privacy
+
+Use synthetic CSVs in the public repository. Keep personal statements outside this folder and never commit them.

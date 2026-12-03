@@ -1,0 +1,8 @@
+[
+  { "keyword": "SWIGGY", "category": "Food" },
+  { "keyword": "ZOMATO", "category": "Food" },
+  { "keyword": "IRCTC", "category": "Travel" },
+  { "keyword": "UBER", "category": "Transport" },
+  { "keyword": "AMAZON", "category": "Shopping" },
+  { "keyword": "SALARY", "category": "Income" }
+]
